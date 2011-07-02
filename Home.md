@@ -33,9 +33,14 @@ Next step, you can test this with your own C# XNA project.
 In command prompt, change directory to the path/to/JSIL/bin filepath, and execute this: (replacing path/to/YOUR_FILENAME.exe with your respective compiled C# XNA executable)
 
     JSILc.exe "path/to/YOUR_FILENAME.exe"
-Assuming nothing errors out, JSILc will run a bunch of commands, compiling your code into javascript, dropping them into the current directory. We will use these javascript files to be able to run your program in a web browser.
 
-What if you want to test this quickly and rapidly from inside Visual Studios, without command prompt? 
+You can alternately invoke JSILc with the path to a Visual Studio solution file, and it will attempt to build the solution and translate its output(s):
+
+    JSILc.exe "path/to/YOUR_FILENAME.sln"
+
+Assuming nothing errors out, JSILc will load up your assemblies and their dependencies, translate them to javascript, and generate .js files in the current directory. We will use these javascript files to be able to run your program in a web browser.
+
+What if you want to test this quickly and rapidly from inside Visual Studio, without command prompt? 
 
 Go to Visual Studios; Right Click "Compiler" in the solution explorer, and click Properties. Click the Debug tab. You will see a textbox labelled "Command line arguments". Type in your filepath here (as demonstrated above). Save, and hit F5. JSIL should have ran, using the filepath you just provided as its first argument.
 
