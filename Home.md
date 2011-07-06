@@ -79,3 +79,7 @@ In order to properly get your compiled javascript code to run, you must call you
 Replace MyNameSpace.Program.Main with the path to your main function.
 
 TO BE CONTINUED
+
+# 4.) Handling javascript errors (those pesky exceptions!)
+
+...
