@@ -46,4 +46,16 @@ Go to Visual Studios; Right Click "Compiler" in the solution explorer, and click
 
 # 3.) Using the compiled javascript in a webpage
 
+_(This section is currently under construction, so consider it an information dump until it is completed and organized.)_
+
+It is currently advised to run your compiled javascript using the scaffolding of the examples hosted on JSIL.org, such as the xna3.1 platformer.
+
+Currently, you must provide the uncompiled version of all content. By default (if you use the platformer scaffolding), your compiled javascript file looks in the "Content/" folder for anything that refers to (this list is incomplete): Image, File, Sound, Font.
+
+The JSIL libraries are located at "../Libraries/" 
+
+All script files that were created by loading your program into JSILc.exe should be included in the variable, assetsToLoad.
+
+
+
 TO BE CONTINUED
