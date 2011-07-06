@@ -48,14 +48,34 @@ Go to Visual Studios; Right Click "Compiler" in the solution explorer, and click
 
 _(This section is currently under construction, so consider it an information dump until it is completed and organized.)_
 
-It is currently advised to run your compiled javascript using the scaffolding of the examples hosted on JSIL.org, such as the xna3.1 platformer.
+It is currently advised to run your compiled javascript using the scaffolding of the examples hosted on JSIL.org, such as the xna3.1 platformer. 
 
-Currently, you must provide the uncompiled version of all content. By default (if you use the platformer scaffolding), your compiled javascript file looks in the "Content/" folder for anything that refers to (this list is incomplete): Image, File, Sound, Font.
+Include 
 
-The JSIL libraries are located at "../Libraries/" 
+    <script src="../Libraries/JSIL.Core.js" type="text/javascript"></script> 
+    <script src="../Libraries/JSIL.Bootstrap.js" type="text/javascript"></script>
+    <script src="../Libraries/JSIL.Browser.js" type="text/javascript"></script>  
+
+
+By default (if you use the platformer scaffolding), 
+JSIL looks for its libraries (marked Library) at "../Libraries/"  (the variable used is libraryRoot).
+JSIL looks for your custom/compiled scripts (marked Script) at "" (the variable used is scriptRoot).
+JSIL looks for anything marked File at "" (the variable used is fileRoot). 
+JSIL looks for your content (marked Image, Sound, Font ...) at "Content/" (the variable used is contentRoot). Currently, you must provide the uncompiled version of all content (raw format, like png, mp3, ttf).
 
 All script files that were created by loading your program into JSILc.exe should be included in the variable, assetsToLoad.
 
 
+In order to properly get your compiled javascript code to run, you must call your main function in javascript.
+
+      function runMain () {
+        try {
+          document.getElementById("welcomeMessage").setAttribute("style", "display: none");
+        } catch (ex) {
+        }
+        $asm01.MyNameSpace.Program.Main([]);
+      };
+
+Replace MyNameSpace.Program.Main with the path to your main function.
 
 TO BE CONTINUED
