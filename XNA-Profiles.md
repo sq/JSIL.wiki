@@ -24,10 +24,21 @@ The ProfileSettings dictionary can contain the following setting keys:
   <tr><td>ContentOutputDirectory</td><td>String</th><td>null</td><td>If specified, sets the location for converted XNA content. If this is not set, no content will be converted! A good choice is "%configpath%/Content".</td></tr>
   <tr><td>JPEGQuality</td><td>Integer</td><td>90</td><td>The quality level to use when converting textures to JPEG. 1-100.</td></tr>
   <tr><td>MP3Quality</td><td>String</td><td>-V 3</td><td>The quality parameter(s) to pass to LAME when generating MP3s.</td></tr>
-  <tr><td>MP3Quality</td><td>String</td><td>-V 3</td><td>The quality parameter(s) to pass to LAME when generating MP3s.</td></tr>
+  <tr><td>OGGQuality</td><td>String</td><td>-q 6</td><td>The quality parameter(s) to pass to OggEnc when generating Ogg Vorbis files.</td></tr>
+  <tr><td>UsePNGQuant</td><td>Boolean</td><td>false</td><td>If true, JSILc will attempt to use PNGQuant to optimize the PNGs it generates from your textures by converting them to 8-bit RGBA. This will dramatically reduce their size at the expense of adding dithering artifacts.</td></tr>
+  <tr><td>PNGQuantColorCount</td><td>Integer</td><td>256</td><td>Configures the number of colors PNGQuant will attempt to produce when compressing images. If you lower this, the images will probably get a bit smaller.</td></tr>
+  <tr><td>PNGQuantOptions</td><td>String</td><td></td><td>You can use this to pass extra options to PNGQuant.</td></tr>
+  <tr><td>FileSettings</td><td>Dictionary</td><td></td><td>A dictionary containing a list of settings for each individual content file in your project. See the 'File Settings' section below.</td></tr>
+  <tr><td>ForceCopyXNBImporters</td><td>Array of Strings</td><td></td><td>Allows you to specify one or more XNB file importers that, if seen in a project, should trigger JSILc to convert the raw output .XNB file to your content directory. See 'Raw XNB Files' below.</td></tr>
+  <tr><td>ForceCopyXNBProcessors</td><td>Array of Strings</td><td></td><td>Allows you to specify one or more XNB file processors that, if seen in a project, should trigger JSILc to convert the raw output .XNB file to your content directory. See 'Raw XNB Files' below.</td></tr>
 </table>
+
+##File Settings
+
+##Raw XNB Files
 
 ##Dependencies
 * MP3 conversion requires the console version of LAME to be located where JSILc can find it. Currently, it looks in **..\Upstream\LAME\lame.exe**.
 * OGG conversion requires the console version of OggEnc to be located where JSILc can find it. Currently, it looks in **..\Upstream\OggEnc\oggenc2.exe**.
 * If your sound files are not stored in .WAV (for example, if you added an .MP3 to your content project), JSILc will attempt to use FFMPEG to decode them before converting them to OGG and MP3. It currently looks in **..\Upstream\FFMPEG\ffmpeg.exe**.
+* If PNGQuant is enabled, JSILc looks for it at **.\PNGQuant.exe**.
