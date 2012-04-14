@@ -91,7 +91,7 @@ The optimizer settings are stored as a nested JSON dictionary, with the followin
     <td><tt>CacheMethodSignatures</tt></td>
     <td>Boolean</td>
     <td><tt>true</tt></td>
-    <td>If false, disables the use of cached method signatures. Cached method signatures look like <tt>$sig.get(xxxx, </tt> and are used to speed up overloaded method calls.</td>
+    <td>If false, disables the use of cached method signatures. Cached method signatures look like <tt>$sig.get(xxxx,</tt> and are used to speed up overloaded method calls.</td>
   </tr>
 
   <tr>
@@ -113,6 +113,20 @@ The optimizer settings are stored as a nested JSON dictionary, with the followin
     <td>Boolean</td>
     <td><tt>true</tt></td>
     <td>If false, disables the operator simplification pass. This pass attempts to simplify redundant binary and unary expressions (for example, by turning <tt>!!!false</tt> into <tt>!false</tt>.</td>
+  </tr>
+
+  <tr>
+    <td><tt>EliminateTemporaries</tt></td>
+    <td>Boolean</td>
+    <td><tt>true</tt></td>
+    <td>If false, disables elimination of temporary variables. Temporary variable elimination is based on static analysis of your program, so bugs may cause it to eliminate variables in a way that changes the behavior of your program or makes it dramatically slower.</td>
+  </tr>
+
+  <tr>
+    <td><tt>EliminateRedundantControlFlow</tt></td>
+    <td>Boolean</td>
+    <td><tt>true</tt></td>
+    <td>If false, disables elimination of redundant control flow. This pass is primarily responsible for eliminating <tt>break</tt>, <tt>continue</tt> and <tt>return</tt> statements that cannot possibly be reached within a given function during normal execution.</td>
   </tr>
 
 
