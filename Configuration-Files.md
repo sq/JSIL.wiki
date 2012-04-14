@@ -19,9 +19,15 @@ A configuration file is a single JSON dictionary. The dictionary can contain the
   </tr>
 
   <tr>
+    <td><tt>Assemblies</tt></td>
+    <td>Dictionary</td>
+    <td colspan="2">See the 'Assembly Settings' section below.</td>
+  </tr>
+
+  <tr>
     <td><tt>FrameworkVersion</tt></td>
     <td>Float</td>
-    <td><i>auto-detected</i></td>
+    <td><i>automatic</i></td>
     <td>Allows you to specify which version of the .NET framework your application uses. Currently, JSILc only supports <tt>3.5</tt> and <tt>4.0</tt>.</td>
   </tr>
 
@@ -37,6 +43,12 @@ A configuration file is a single JSON dictionary. The dictionary can contain the
     <td>Boolean</td>
     <td><tt>true</tt></td>
     <td>If true, any assembly loaded for translation will be automatically scanned for dependent assemblies, and those dependent assemblies will be loaded and translated with it. This is necessary in order to produce working JavaScript, but you can disable it if you are certain that none of the dependent assemblies' types or functions are used.</td>
+  </tr>
+
+  <tr>
+    <td><tt>Optimizer</tt></td>
+    <td>Dictionary</td>
+    <td colspan="2">See the 'Optimizer Settings' section below.</td>
   </tr>
 
   <tr>
