@@ -126,8 +126,7 @@ The optimizer settings are stored as a nested JSON dictionary, with the followin
     <td><tt>EliminateRedundantControlFlow</tt></td>
     <td>Boolean</td>
     <td><tt>true</tt></td>
-    <td>If false, disables elimination of redundant control flow. This pass is primarily responsible for eliminating <tt>break</tt>, <tt>continue</tt> and <tt>return</tt> statements that cannot possibly be reached within a given function during normal execution.</td>
+    <td>If false, disables elimination of redundant control flow. This pass is primarily responsible for eliminating <tt>break</tt>, <tt>continue</tt> and <tt>goto</tt> statements that cannot possibly be reached within a given function during normal execution.</td>
   </tr>
-
 
 </table>
