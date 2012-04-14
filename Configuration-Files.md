@@ -72,12 +72,28 @@ The assembly settings are stored as a nested JSON dictionary, with the following
 
 <table>
   <tr><th>Key</th><th>Type</th><th>Default Value</th><th>Description</th></tr>
+
   <tr>
-    <td><tt></tt></td>
-    <td>Boolean</td>
-    <td><tt>true</tt></td>
-    <td></td>
+    <td><tt>Ignored</tt></td>
+    <td>Array of Strings</td>
+    <td><tt>[]</tt></td>
+    <td>Specifies one or more **regular expressions** to apply to the filename and/or assembly name of all assemblies translated. If a match is found, that assembly is **completely ignored** during translation.</td>
   </tr>
+
+  <tr>
+    <td><tt>Proxies</tt></td>
+    <td>Array of Strings</td>
+    <td><tt>[]</tt></td>
+    <td>Specifies the location of one or more Proxy Assemblies to apply when translating your application.</td>
+  </tr>
+
+  <tr>
+    <td><tt>Stubbed</tt></td>
+    <td>Array of Strings</td>
+    <td><tt>[]</tt></td>
+    <td>Specifies one or more **regular expressions** to apply to the filename and/or assembly name of all assemblies translated. If a match is found, code will not be generated for that assembly's methods; only type information and external method signatures will be produced..</td>
+  </tr>
+
 </table>
 
 ## Optimizer Settings
