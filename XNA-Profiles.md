@@ -35,6 +35,22 @@ The ProfileSettings dictionary can contain the following setting keys:
 
 ##File Settings
 
+The FileSettings option allows you to specify settings for individual files in your content project, like so:
+
+    "FileSettings": {
+      "Textures\\Panels\\intro1.png": "ForceJPEG",
+
+You do it by specifying the full path to the file (rooted in the content directory - so **Content\Textures\Panels\intro1.png** becomes **Textures\Panels\intro1.png**.).
+
+The file setting is a string containing one or more **Keyword Settings**. The available options are listed below.
+
+<table>
+  <tr><th>Keyword</th><th>Description</th></tr>
+  <tr><td>UseXNB</td><td>Forces copying of this file to the output directory as a Raw XNB, much like ForceCopyXNBImporters & ForceCopyXNBProcessors. See 'Raw XNB Files' below.</td></tr>
+  <tr><td>ForceJPEG</td><td>Forces this texture to be converted to a JPEG instead of a PNG. This is useful if you know the PNG does not contain an alpha channel.</td></tr>
+  <tr><td>NoPNGQuant</td><td>Disables PNGQuant for this file. This is useful if the dithering artifacts produced by PNGQuant are too severe on particular images.</td></tr>
+</table>
+
 ##Raw XNB Files
 
 ##Dependencies
