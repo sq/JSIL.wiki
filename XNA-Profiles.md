@@ -21,16 +21,16 @@ The ProfileSettings dictionary can contain the following setting keys:
 
 <table>
   <tr><th>Key</th><th>Type</th><th>Default Value</th><th>Description</th></tr>
-  <tr><td>ContentOutputDirectory</td><td>String</th><td>null</td><td>If specified, sets the location for converted XNA content. If this is not set, no content will be converted! A good choice is "%configpath%/Content".</td></tr>
-  <tr><td>JPEGQuality</td><td>Integer</td><td>90</td><td>The quality level to use when converting textures to JPEG. 1-100.</td></tr>
-  <tr><td>MP3Quality</td><td>String</td><td>-V 3</td><td>The quality parameter(s) to pass to LAME when generating MP3s.</td></tr>
-  <tr><td>OGGQuality</td><td>String</td><td>-q 6</td><td>The quality parameter(s) to pass to OggEnc when generating Ogg Vorbis files.</td></tr>
-  <tr><td>UsePNGQuant</td><td>Boolean</td><td>false</td><td>If true, JSILc will attempt to use PNGQuant to optimize the PNGs it generates from your textures by converting them to 8-bit RGBA. This will dramatically reduce their size at the expense of adding dithering artifacts.</td></tr>
-  <tr><td>PNGQuantColorCount</td><td>Integer</td><td>256</td><td>Configures the number of colors PNGQuant will attempt to produce when compressing images. If you lower this, the images will probably get a bit smaller.</td></tr>
+  <tr><td>ContentOutputDirectory</td><td>String</th><td><tt>null</tt></td><td>If specified, sets the location for converted XNA content. If this is not set, no content will be converted! A good choice is <tt>"%configpath%/Content"</tt>.</td></tr>
+  <tr><td>JPEGQuality</td><td>Integer</td><td><tt>90</tt></td><td>The quality level to use when converting textures to JPEG. <tt>1</tt> - <tt>100</tt>.</td></tr>
+  <tr><td>MP3Quality</td><td>String</td><td><tt>-V 3</tt></td><td>The quality parameter(s) to pass to LAME when generating MP3s.</td></tr>
+  <tr><td>OGGQuality</td><td>String</td><td><tt>-q 6</tt></td><td>The quality parameter(s) to pass to OggEnc when generating Ogg Vorbis files.</td></tr>
+  <tr><td>UsePNGQuant</td><td>Boolean</td><td><tt>false</tt></td><td>If true, JSILc will attempt to use PNGQuant to optimize the PNGs it generates from your textures by converting them to 8-bit RGBA. This will dramatically reduce their size at the expense of adding dithering artifacts.</td></tr>
+  <tr><td>PNGQuantColorCount</td><td>Integer</td><td><tt>256</tt></td><td>Configures the number of colors PNGQuant will attempt to produce when compressing images. If you lower this, the images will probably get a bit smaller.</td></tr>
   <tr><td>PNGQuantOptions</td><td>String</td><td></td><td>You can use this to pass extra options to PNGQuant.</td></tr>
-  <tr><td>FileSettings</td><td>Dictionary</td><td></td><td>A dictionary containing a list of settings for each individual content file in your project. See the 'File Settings' section below.</td></tr>
-  <tr><td>ForceCopyXNBImporters</td><td>Array of Strings</td><td></td><td>Allows you to specify one or more XNB file importers that, if seen in a project, should trigger JSILc to convert the raw output .XNB file to your content directory. See 'Raw XNB Files' below.</td></tr>
-  <tr><td>ForceCopyXNBProcessors</td><td>Array of Strings</td><td></td><td>Allows you to specify one or more XNB file processors that, if seen in a project, should trigger JSILc to convert the raw output .XNB file to your content directory. See 'Raw XNB Files' below.</td></tr>
+  <tr><td>FileSettings</td><td>Dictionary</td><td><tt>{}</tt></td><td>A dictionary containing a list of settings for each individual content file in your project. See the 'File Settings' section below.</td></tr>
+  <tr><td>ForceCopyXNBImporters</td><td>Array of Strings</td><td><tt>[]</tt></td><td>Allows you to specify one or more XNB file importers that, if seen in a project, should trigger JSILc to convert the raw output .XNB file to your content directory. See 'Raw XNB Files' below.</td></tr>
+  <tr><td>ForceCopyXNBProcessors</td><td>Array of Strings</td><td><tt>[]</tt></td><td>Allows you to specify one or more XNB file processors that, if seen in a project, should trigger JSILc to convert the raw output .XNB file to your content directory. See 'Raw XNB Files' below.</td></tr>
 </table>
 
 ##File Settings
