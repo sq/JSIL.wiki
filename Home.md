@@ -3,7 +3,7 @@ This page provides a general overview of using JSILc.
 * For information on how to configure JSILc, see [[Configuration Files]].
 * For information on the XNA Content Project support, see [[XNA Profiles]].
 
-# 1.) Obtaining Source Code
+## Obtaining Source Code
 The first step in running JSIL is to obtain the source code.
 Since you're on github already, it is assumed that you have a basic understanding of git.
 
@@ -21,7 +21,7 @@ Note that, if you ever need to update your local copy of the source code, you ca
     git pull --all
     git submodule foreach git pull origin master
 
-# 2.) Building and Running JSIL
+## Building and Running JSIL
 Now that you have the source code, open JSIL.sln with Microsoft Visual C# 2010 (Express is fine).
 Press F6 to build all projects in the solution. Hopefully this will work for you without errors, if you pulled the source code properly. If you receive errors regarding stuff like "XNA", you likely need to install the appropriate version of XNA.
 If the build succeeded, you should see a message on the bottom left stating so. Also your output window will say something like this: 
@@ -47,7 +47,7 @@ What if you want to test this quickly and rapidly from inside Visual Studio, wit
 
 Go to Visual Studios; Right Click "Compiler" in the solution explorer, and click Properties. Click the Debug tab. You will see a textbox labelled "Command line arguments". Type in your filepath here (as demonstrated above). Save, and hit F5. JSIL should have ran, using the filepath you just provided as its first argument.
 
-# 3.) Using the compiled javascript in a webpage
+## Using the compiled javascript in a webpage
 
 _(This section is currently under construction, so consider it an information dump until it is completed and organized.)_
 
@@ -83,6 +83,6 @@ Replace MyNameSpace.Program.Main with the path to your main function. For XNA ga
 
 TO BE CONTINUED
 
-# 4.) Handling javascript errors (those pesky exceptions!)
+## Handling javascript errors (those pesky exceptions!)
 
 ...
