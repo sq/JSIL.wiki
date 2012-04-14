@@ -77,7 +77,7 @@ The assembly settings are stored as a nested JSON dictionary, with the following
     <td><tt>Ignored</tt></td>
     <td>Array of Strings</td>
     <td><tt>[]</tt></td>
-    <td>Specifies one or more **regular expressions** to apply to the filename and/or assembly name of all assemblies translated. If a match is found, that assembly is **completely ignored** during translation.</td>
+    <td>Specifies one or more <b>regular expressions</b> to apply to the filename and/or assembly name of all assemblies translated. If a match is found, that assembly is <b>completely ignored</b> during translation.</td>
   </tr>
 
   <tr>
@@ -91,7 +91,7 @@ The assembly settings are stored as a nested JSON dictionary, with the following
     <td><tt>Stubbed</tt></td>
     <td>Array of Strings</td>
     <td><tt>[]</tt></td>
-    <td>Specifies one or more **regular expressions** to apply to the filename and/or assembly name of all assemblies translated. If a match is found, code will not be generated for that assembly's methods; only type information and external method signatures will be produced..</td>
+    <td>Specifies one or more <b>regular expressions</b> to apply to the filename and/or assembly name of all assemblies translated. If a match is found, code will not be generated for that assembly's methods; only type information and external method signatures will be produced.</td>
   </tr>
 
 </table>
