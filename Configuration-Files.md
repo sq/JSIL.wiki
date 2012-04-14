@@ -19,6 +19,20 @@ A configuration file is a single JSON dictionary. The dictionary can contain the
   </tr>
 
   <tr>
+    <td><tt>FrameworkVersion</tt></td>
+    <td>Float</td>
+    <td>_auto-detected_</td>
+    <td>Allows you to specify which version of the .NET framework your application uses. Currently, JSILc only supports <tt>3.5</tt> and <tt>4.0</tt>.</td>
+  </tr>
+
+  <tr>
+    <td><tt>GenerateSkeletonsForStubbedAssemblies</tt></td>
+    <td>Boolean</td>
+    <td><tt>false</tt></td>
+    <td>If true, any stubbed assemblies translated will be produced as a 'skeleton', where the class definitions are replaced with <tt>JSIL.ImplementExternals</tt> calls and each method body is replaced with a <tt>throw</tt> statement. These skeletons can easily be copy-pasted to create your own JavaScript implementation of .NET libraries.</td>
+  </tr>
+
+  <tr>
     <td><tt>IncludeDependencies</tt></td>
     <td>Boolean</td>
     <td><tt>true</tt></td>
@@ -37,13 +51,6 @@ A configuration file is a single JSON dictionary. The dictionary can contain the
     <td>Boolean</td>
     <td><tt>true</tt></td>
     <td>If true, JSILc will attempt to use multiple threads for translation. This typically provides a 25-50% speedup per-core when decompiling .NET assemblies and optimizing output JavaScript. Note, however, that this may increase memory usage or cause you to hit bugs in the compiler, so you may wish to try turning it off if you run into problems.</td>
-  </tr>
-
-  <tr>
-    <td><tt>GenerateSkeletonsForStubbedAssemblies</tt></td>
-    <td>Boolean</td>
-    <td><tt>false</tt></td>
-    <td>If true, any stubbed assemblies translated will be produced as a 'skeleton', where the class definitions are replaced with <tt>JSIL.ImplementExternals</tt> calls and each method body is replaced with a <tt>throw</tt> statement. These skeletons can easily be copy-pasted to create your own JavaScript implementation of .NET libraries.</td>
   </tr>
 
 </table>
