@@ -21,7 +21,7 @@ A configuration file is a single JSON dictionary. The dictionary can contain the
   <tr>
     <td><tt>FrameworkVersion</tt></td>
     <td>Float</td>
-    <td>_auto-detected_</td>
+    <td><i>auto-detected</i></td>
     <td>Allows you to specify which version of the .NET framework your application uses. Currently, JSILc only supports <tt>3.5</tt> and <tt>4.0</tt>.</td>
   </tr>
 
