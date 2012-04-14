@@ -1,7 +1,7 @@
 This page provides a general overview of using JSILc.
 
-For information on how to configure JSILc, see [[Configuration Files]].
-For information on the XNA Content Project support, see [[XNA Profiles]].
+* For information on how to configure JSILc, see [[Configuration Files]].
+* For information on the XNA Content Project support, see [[XNA Profiles]].
 
 # 1.) Obtaining Source Code
 The first step in running JSIL is to obtain the source code.
