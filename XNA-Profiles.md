@@ -28,6 +28,6 @@ The ProfileSettings dictionary can contain the following setting keys:
 </table>
 
 ##Dependencies
-MP3 conversion requires the console version of LAME to be located where JSILc can find it. Currently, it looks in **..\Upstream\LAME\lame.exe**.
-OGG conversion requires the console version of OggEnc to be located where JSILc can find it. Currently, it looks in **..\Upstream\OggEnc\oggenc2.exe**.
-If your sound files are not stored in .WAV (for example, if you added an .MP3 to your content project), JSILc will attempt to use FFMPEG to decode them before converting them to OGG and MP3. It currently looks in **..\Upstream\FFMPEG\ffmpeg.exe**.
+* MP3 conversion requires the console version of LAME to be located where JSILc can find it. Currently, it looks in **..\Upstream\LAME\lame.exe**.
+* OGG conversion requires the console version of OggEnc to be located where JSILc can find it. Currently, it looks in **..\Upstream\OggEnc\oggenc2.exe**.
+* If your sound files are not stored in .WAV (for example, if you added an .MP3 to your content project), JSILc will attempt to use FFMPEG to decode them before converting them to OGG and MP3. It currently looks in **..\Upstream\FFMPEG\ffmpeg.exe**.
