@@ -25,6 +25,13 @@ A configuration file is a single JSON dictionary. The dictionary can contain the
   </tr>
 
   <tr>
+    <td><tt>AutoLoadConfigFiles</tt></td>
+    <td>Boolean</td>
+    <td><tt>true</tt></td>
+    <td>If true, JSILc will automatically search for and load .jsilconfig files next to solutions and assemblies, as described above.</td>
+  </tr>
+
+  <tr>
     <td><tt>FrameworkVersion</tt></td>
     <td>Float</td>
     <td><i>automatic</i></td>
@@ -49,6 +56,13 @@ A configuration file is a single JSON dictionary. The dictionary can contain the
     <td><tt>Optimizer</tt></td>
     <td>Dictionary</td>
     <td colspan="2"><center><b>See the 'Optimizer Settings' section below.</b></center></td>
+  </tr>
+
+  <tr>
+    <td><tt>UseLocalProxies</tt></td>
+    <td>Boolean</td>
+    <td><tt>true</tt></td>
+    <td>If true, JSILc will automatically scan each translated assembly for Proxies to apply during the translation process. If false, only Proxy libraries loaded explicitly using the Proxies setting (below, in Assembly Settings) will be used.</td>
   </tr>
 
   <tr>
