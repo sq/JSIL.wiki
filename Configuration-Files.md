@@ -81,14 +81,39 @@ The assembly settings are stored as a nested JSON dictionary, with the following
 </table>
 
 ## Optimizer Settings
+The optimizer has a number of passes with specific purposes. By default, they are all enabled, but if your application is having strange issues, disabling one of these passes may fix it. **If a problem in your application goes away when you disable any of these passes, please report an Issue!** Note that disabling an optimization pass may break some applications because certain optimizations are required for working JavaScript to be produced.
 The optimizer settings are stored as a nested JSON dictionary, with the following options:
 
 <table>
   <tr><th>Key</th><th>Type</th><th>Default Value</th><th>Description</th></tr>
+
   <tr>
-    <td><tt></tt></td>
+    <td><tt>CacheMethodSignatures</tt></td>
     <td>Boolean</td>
     <td><tt>true</tt></td>
-    <td></td>
+    <td>If false, disables the use of cached method signatures. Cached method signatures look like <tt>$sig.get(xxxx, </tt> and are used to speed up overloaded method calls.</td>
   </tr>
+
+  <tr>
+    <td><tt>EliminateStructCopies</tt></td>
+    <td>Boolean</td>
+    <td><tt>true</tt></td>
+    <td>If false, disables the struct copy elimination pass. This pass is based on static analysis of your program and may introduce subtle errors into code that uses structs.</td>
+  </tr>
+
+  <tr>
+    <td><tt>SimplifyLoops</tt></td>
+    <td>Boolean</td>
+    <td><tt>true</tt></td>
+    <td>If false, disables the loop simplification pass. This pass attempts to convert the <tt>while</tt> loops contained in raw .NET IL back into <tt>for</tt> and <tt>do</tt> loops that better match the original C#.</td>
+  </tr>
+
+  <tr>
+    <td><tt>SimplifyOperators</tt></td>
+    <td>Boolean</td>
+    <td><tt>true</tt></td>
+    <td>If false, disables the operator simplification pass. This pass attempts to simplify redundant binary and unary expressions (for example, by turning <tt>!!!false</tt> into <tt>!false</tt>.</td>
+  </tr>
+
+
 </table>
