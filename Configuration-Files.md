@@ -66,3 +66,29 @@ A configuration file is a single JSON dictionary. The dictionary can contain the
   </tr>
 
 </table>
+
+## Assembly Settings
+The assembly settings are stored as a nested JSON dictionary, with the following options:
+
+<table>
+  <tr><th>Key</th><th>Type</th><th>Default Value</th><th>Description</th></tr>
+  <tr>
+    <td><tt></tt></td>
+    <td>Boolean</td>
+    <td><tt>true</tt></td>
+    <td></td>
+  </tr>
+</table>
+
+## Optimizer Settings
+The optimizer settings are stored as a nested JSON dictionary, with the following options:
+
+<table>
+  <tr><th>Key</th><th>Type</th><th>Default Value</th><th>Description</th></tr>
+  <tr>
+    <td><tt></tt></td>
+    <td>Boolean</td>
+    <td><tt>true</tt></td>
+    <td></td>
+  </tr>
+</table>
