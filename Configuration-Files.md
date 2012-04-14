@@ -4,6 +4,7 @@ JSILc allows you to control translation of your applications and libraries by pr
 * JSILc will automatically load any .jsilconfig files you pass it on the command line and apply them to all files translated during that session.
 * JSILc will search next to each .sln file translated for a matching .jsilconfig file: <tt>Foo.sln.jsilconfig</tt>. This configuration file will affect only that solution and its outputs.
 * JSILc will search next to each .exe or .dll file translated for a matching .jsilconfig file: <tt>Foo.dll.jsilconfig</tt>. This configuration file will affect that assembly and its dependencies. Note that this only works for assemblies being translated directly; you cannot set per-assembly configuration for dependencies.
+* A file named <tt>defaults.jsilconfig</tt> is automatically placed in the JSILc <tt>bin</tt> folder during the compile process. This file will be automatically loaded and applied during translation unless disabled (see <tt>ApplyDefaults</tt> below).
 
 ## Configuration file format
 A configuration file is a single JSON dictionary. The dictionary can contain the following setting keys:
@@ -16,4 +17,33 @@ A configuration file is a single JSON dictionary. The dictionary can contain the
     <td><tt>true</tt></td>
     <td>If true, the default project settings will be applied from <tt>defaults.jsilconfig</tt>. Note that default project settings never override settings you have specified yourself.</td>
   </tr>
+
+  <tr>
+    <td><tt>IncludeDependencies</tt></td>
+    <td>Boolean</td>
+    <td><tt>true</tt></td>
+    <td>If true, any assembly loaded for translation will be automatically scanned for dependent assemblies, and those dependent assemblies will be loaded and translated with it. This is necessary in order to produce working JavaScript, but you can disable it if you are certain that none of the dependent assemblies' types or functions are used.</td>
+  </tr>
+
+  <tr>
+    <td><tt>UseSymbols</tt></td>
+    <td>Boolean</td>
+    <td><tt>true</tt></td>
+    <td>If true, JSILc will search for .pdb/.mdb symbols for each loaded assembly, and use variable names from the symbols to improve the quality of the output JavaScript.</td>
+  </tr>
+
+  <tr>
+    <td><tt>UseThreads</tt></td>
+    <td>Boolean</td>
+    <td><tt>true</tt></td>
+    <td>If true, JSILc will attempt to use multiple threads for translation. This typically provides a 25-50% speedup per-core when decompiling .NET assemblies and optimizing output JavaScript. Note, however, that this may increase memory usage or cause you to hit bugs in the compiler, so you may wish to try turning it off if you run into problems.</td>
+  </tr>
+
+  <tr>
+    <td><tt>GenerateSkeletonsForStubbedAssemblies</tt></td>
+    <td>Boolean</td>
+    <td><tt>false</tt></td>
+    <td>If true, any stubbed assemblies translated will be produced as a 'skeleton', where the class definitions are replaced with <tt>JSIL.ImplementExternals</tt> calls and each method body is replaced with a <tt>throw</tt> statement. These skeletons can easily be copy-pasted to create your own JavaScript implementation of .NET libraries.</td>
+  </tr>
+
 </table>
