@@ -20,7 +20,14 @@ In addition to the standard configuration options for JSILc, the XNA profiles ha
 The ProfileSettings dictionary can contain the following setting keys:
 
 <table>
-  <tr><th>Key</th><th>Default Value</th><th>Description</th></tr>
-  <tr><td>ContentOutputDirectory</td><td>null</td><td>If specified, sets the location for converted XNA content. If this is not set, no content will be converted! A good choice is "%configpath%/Content".</td></tr>
-  <tr><td></td><td></td><td></td></tr>
+  <tr><th>Key</th><th>Type</th><th>Default Value</th><th>Description</th></tr>
+  <tr><td>ContentOutputDirectory</td><td>String</th><td>null</td><td>If specified, sets the location for converted XNA content. If this is not set, no content will be converted! A good choice is "%configpath%/Content".</td></tr>
+  <tr><td>JPEGQuality</td><td>Integer</td><td>90</td><td>The quality level to use when converting textures to JPEG. 1-100.</td></tr>
+  <tr><td>MP3Quality</td><td>String</td><td>-V 3</td><td>The quality parameter(s) to pass to LAME when generating MP3s.</td></tr>
+  <tr><td>MP3Quality</td><td>String</td><td>-V 3</td><td>The quality parameter(s) to pass to LAME when generating MP3s.</td></tr>
 </table>
+
+##Dependencies
+MP3 conversion requires the console version of LAME to be located where JSILc can find it. Currently, it looks in **..\Upstream\LAME\lame.exe**.
+OGG conversion requires the console version of OggEnc to be located where JSILc can find it. Currently, it looks in **..\Upstream\OggEnc\oggenc2.exe**.
+If your sound files are not stored in .WAV (for example, if you added an .MP3 to your content project), JSILc will attempt to use FFMPEG to decode them before converting them to OGG and MP3. It currently looks in **..\Upstream\FFMPEG\ffmpeg.exe**.
