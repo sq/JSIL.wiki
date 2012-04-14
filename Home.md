@@ -76,7 +76,7 @@ In order to properly get your compiled javascript code to run, you must call you
         $asm01.MyNameSpace.Program.Main([]);
       };
 
-Replace MyNameSpace.Program.Main with the path to your main function.
+Replace MyNameSpace.Program.Main with the path to your main function. For XNA games, you'll want to create an instance of the Game object and call Run instead, because the main function will immediately exit (it relies on a Windows Forms message pump, and those are impossible to implement in JS.)
 
 TO BE CONTINUED
 
