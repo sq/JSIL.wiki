@@ -61,8 +61,27 @@ A configuration file is a single JSON dictionary. The dictionary can contain the
   <tr>
     <td><tt>OutputDirectory</tt></td>
     <td>String</td>
-    <td><i>none, this setting is required</i></td>
+    <td><i>none</i></td>
     <td>Specifies the location where all output JavaScript, Manifests and log files will be placed.</td>
+  </tr>
+
+  <tr>
+    <td><tt>Profile</tt></td>
+    <td>String</td>
+    <td><i>automatic</i></td>
+    <td>Specifies the name of a specific Profile to use during translation.</td>
+  </tr>
+
+  <tr>
+    <td><tt>ProfileSettings</tt></td>
+    <td>Dictionary</td>
+    <td colspan="2"><center>Specifies settings for the profile being used during translation. The default profile has no settings.</center></td>
+  </tr>
+
+  <tr>
+    <td><tt>SolutionBuilder</tt></td>
+    <td>Dictionary</td>
+    <td colspan="2"><center><b>See the 'Solution Builder Settings' section below.</b></center></td>
   </tr>
 
   <tr>
@@ -164,6 +183,28 @@ The optimizer settings are stored as a nested JSON dictionary, with the followin
     <td>Boolean</td>
     <td><tt>true</tt></td>
     <td>If false, disables the operator simplification pass. This pass attempts to simplify redundant binary and unary expressions (for example, by turning <tt>!!!false</tt> into <tt>!false</tt>.</td>
+  </tr>
+
+</table>
+
+## Solution Builder Settings
+The solution builder is responsible for building any .sln files passed to JSILc on the command line and producing a list of the project's outputs. The solution builder settings are stored as a nested JSON dictionary, with the following options:
+
+<table>
+  <tr><th>Key</th><th>Type</th><th>Default Value</th><th>Description</th></tr>
+
+  <tr>
+    <td><tt>Configuration</tt></td>
+    <td>String</td>
+    <td><i>MSBuild default</i></td>
+    <td>Specifies the specific configuration of your solution(s) to build.</td>
+  </tr>
+
+  <tr>
+    <td><tt>Platform</tt></td>
+    <td>String</td>
+    <td><i>MSBuild default</i></td>
+    <td>Specifies the specific platform target of your solution(s) to build.</td>
   </tr>
 
 </table>
