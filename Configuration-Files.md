@@ -21,7 +21,7 @@ A configuration file is a single JSON dictionary. The dictionary can contain the
   <tr>
     <td><tt>Assemblies</tt></td>
     <td>Dictionary</td>
-    <td colspan="2">See the 'Assembly Settings' section below.</td>
+    <td colspan="2" align="center"><b>See the 'Assembly Settings' section below.</b></td>
   </tr>
 
   <tr>
@@ -48,7 +48,7 @@ A configuration file is a single JSON dictionary. The dictionary can contain the
   <tr>
     <td><tt>Optimizer</tt></td>
     <td>Dictionary</td>
-    <td colspan="2">See the 'Optimizer Settings' section below.</td>
+    <td colspan="2" align="center"><b>See the 'Optimizer Settings' section below.</b></td>
   </tr>
 
   <tr>
