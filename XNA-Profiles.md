@@ -92,6 +92,7 @@ The file setting is a string containing one or more **Keyword Settings**. The av
 </table>
 
 ##Raw XNB Files
+For some file formats, it is difficult or impossible to serve them to a web browser in a format that has all of the features that the XNA Framework equivalent have - for example, <tt>SpriteFont</tt>s have numerous features that are difficult (if not impossible) to reproduce by serving up a regular TTF file, and <tt>Effect</tt>s have no browser equivalent.. For other file formats, it makes more sense to load them at run-time using the XNA Framework Content Readers than to let the browser do it - for example, DXT-compressed textures are sometimes smaller than the equivalent PNG or JPEG.
 
 ##Dependencies
 * MP3 conversion requires the console version of LAME to be located where JSILc can find it. Currently, it looks in **..\Upstream\LAME\lame.exe**.
