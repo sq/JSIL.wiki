@@ -204,7 +204,21 @@ The solution builder is responsible for building any .sln files passed to JSILc 
     <td><tt>Platform</tt></td>
     <td>String</td>
     <td><i>MSBuild default</i></td>
-    <td>Specifies the specific platform target of your solution(s) to build.</td>
+    <td>Specifies the specific platform of your solution(s) to build.</td>
+  </tr>
+
+  <tr>
+    <td><tt>Target</tt></td>
+    <td>String</td>
+    <td><tt>Build</tt></td>
+    <td>Specifies the specific target of your solution(s) to build. Meaningful choices are probably <tt>Build</tt> and <tt>Rebuild</tt></td>
+  </tr>
+
+  <tr>
+    <td><tt>LogVerbosity</tt></td>
+    <td>String</td>
+    <td><tt>Quiet</tt></td>
+    <td>Specifies the verbosity of MSBuild log messages. Adjusting this can be useful when troubleshooting problems with MSBuild. Valid options are <tt>Quiet</tt>, <tt>Minimal</tt>, <tt>Normal</tt>, <tt>Detailed</tt>, and <tt>Diagnostic</tt>.</td>
   </tr>
 
 </table>
