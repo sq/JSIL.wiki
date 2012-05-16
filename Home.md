@@ -84,5 +84,11 @@ Replace MyNameSpace.Program.Main with the path to your main function. For XNA ga
 TO BE CONTINUED
 
 ## Handling javascript errors (those pesky exceptions!)
-
 ...
+
+## Troubleshooting
+If you can't update/grab the submodules follow these steps:
+1) Delete the top folder named JSIL
+2) Run git clone git://github.com/kevingadd/JSIL.git
+3) Run cd JSIL
+4) Run git submodule update --init
