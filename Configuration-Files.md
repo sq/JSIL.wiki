@@ -39,6 +39,13 @@ A configuration file is a single JSON dictionary. The dictionary can contain the
   </tr>
 
   <tr>
+    <td><tt>GenerateContentManifest</tt></td>
+    <td>Boolean</td>
+    <td><tt>true</tt></td>
+    <td>If true, the <tt>.manifest.js</tt> file produced by JSIL will include a content manifest listing the paths and sizes of all the scripts and other content referenced by your project. For XNA games, this will include all your XNA assets. This manifest can be used in order to automatically load all the necessary files for your application (<tt>JSIL.Browser.js</tt> uses it automatically if present).</td>
+  </tr>
+
+  <tr>
     <td><tt>GenerateSkeletonsForStubbedAssemblies</tt></td>
     <td>Boolean</td>
     <td><tt>false</tt></td>
