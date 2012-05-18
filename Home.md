@@ -69,17 +69,18 @@ JSIL looks for your content (marked Image, Sound, Font ...) at "Content/" (the v
 All script files that were created by loading your program into JSILc.exe should be included in the variable, assetsToLoad.
 
 
-In order to properly get your compiled javascript code to run, you must call your main function in javascript.
+In order to properly get your compiled javascript code to run, you must call your main function in javascript. The first step is to get a reference to your application's main assembly, like so:
 
-      function runMain () {
-        try {
-          document.getElementById("welcomeMessage").setAttribute("style", "display: none");
-        } catch (ex) {
-        }
-        $asm01.MyNameSpace.Program.Main([]);
-      };
+        var asm = JSIL.GetAssembly("MyAssemblyName"); // You can use a fully qualified assembly name here if you have it
 
-Replace MyNameSpace.Program.Main with the path to your main function. For XNA games, you'll want to create an instance of the Game object and call Run instead, because the main function will immediately exit (it relies on a Windows Forms message pump, and those are impossible to implement in JS.)
+Next, invoke your main function inside that assembly:
+
+        asm.MyNameSpace.MyProgram.Main([]);
+
+For applications with a synchronous main loop (windows forms and XNA both use one, for example), you may instead wish to create an instance of your application class and start it manually, because it is impossible to have a synchronous main loop in HTML5 - the call to 'Main' will return instantly and might dispose your application class, causing problems. That looks like this:
+
+        var game = new asm.MyNameSpace.Game();
+        game.Run();
 
 TO BE CONTINUED
 
