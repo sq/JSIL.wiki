@@ -88,7 +88,13 @@ For applications with a synchronous main loop (windows forms and XNA both use on
 TO BE CONTINUED
 
 ## Handling javascript errors (those pesky exceptions!)
-...
+
+JSIL maps .NET exceptions to JavaScript exceptions, so basic JavaScript rules apply:
+
+* Wrap the call to your program's <tt>Main</tt> function in a try/catch if you want to manually handle errors that occur there
+* <tt>window.onerror</tt> can be used as a last-chance handler for any unhandled .NET or JavaScript exceptions (<tt>JSIL.Browser</tt> installs a basic handler to <tt>window.onerror</tt> for you that will write errors to the log.)
+
+Additionally, errors that occur inside the JSIL runtime library will often use the <tt>JSIL.Host.throwException</tt>, <tt>JSIL.Host.warning</tt>, and <tt>JSIL.Host.error</tt> functions instead of directly throwing an exception. You can replace these three functions with your own implementations if you wish to customize error handling and warning behavior (by default, <tt>warning</tt> writes a message to the log, <tt>error</tt> writes a message to the log and then throws the exception using <tt>throwException</tt>, and <tt>throwException</tt> simply throws the exception).
 
 ## Troubleshooting
 If you can't update/grab the submodules follow these steps:
