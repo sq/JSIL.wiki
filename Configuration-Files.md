@@ -85,6 +85,13 @@ A configuration file is a single JSON dictionary. The dictionary can contain the
   </tr>
 
   <tr>
+    <td><tt>UseDefaultProxies</tt></td>
+    <td>Boolean</td>
+    <td><tt>true</tt></td>
+    <td>If true, JSILc will automatically load the default proxies library for the <tt>FrameworkVersion</tt> you've specified. If false, no default proxies library will be loaded and you must specify one yourself. This is useful if you are using a custom version of mscorlib.</td>
+  </tr>
+
+  <tr>
     <td><tt>UseLocalProxies</tt></td>
     <td>Boolean</td>
     <td><tt>true</tt></td>
