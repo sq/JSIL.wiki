@@ -55,11 +55,14 @@ It is currently advised to run your compiled javascript using the scaffolding of
 
 Include 
 
-    <script src="../Libraries/JSIL.Core.js" type="text/javascript"></script> 
-    <script src="../Libraries/JSIL.Bootstrap.js" type="text/javascript"></script>
-    <script src="../Libraries/JSIL.Browser.js" type="text/javascript"></script>  
+  <body onload="onLoad()">
+    <script type="text/javascript">
+      var jsilConfig = {
+      };
+    </script>
+    <script src="../Libraries/JSIL.js" type="text/javascript"></script>    
 
-In your page directly in order to get the core JSIL libraries and browser preloader.
+In your page directly in order to get the core JSIL libraries and browser preloader. The 'jsilConfig' variable contains various preferences to configure the preloader (to see what they are, read the source to JSIL.js or look at the examples).
 
 The browser preloader uses configurable locations when loading particular types of assets.
 
