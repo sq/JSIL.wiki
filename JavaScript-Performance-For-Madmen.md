@@ -14,7 +14,11 @@ JavaScript performance is terrifying and unpredictable. If you want things to ru
 * Functions containing try/finally are run by the interpreter.
 
 Based on the [Type Inference paper](http://rfrn.org/~shu/drafts/ti.pdf):
-* Local variables that have multiple observed types that exist in different type categories result in a performance hit. For example, while 'null' and '0' and 'false' and 'undefined' are all different types, they are in the same type category, so if a local variable starts out as undefined and then is changed to false, you get a perf hit. See the paper for more detail.
+
+Local variables fall into three categories with decreasing performance characteristics:
+* The best kind of local variable is always the same type (all objects count as one type). Unfortunately, this includes the initial value, so 'var x; x = null;' is slower than 'var x = null'. Yep.
+* The second best kind is, well, to quote the paper: " either strings or objects (but not both), and also at most one of the undefined, null, or a boolean value. "
+* The rest fall into the worst category and are even more expensive than the first two.
 
 ### V8 (Google Chrome)
 
