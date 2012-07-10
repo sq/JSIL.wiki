@@ -6,6 +6,7 @@ JavaScript performance is terrifying and unpredictable. If you want things to ru
 * [String concatenation versus array.join](http://jsperf.com/append-string-vs-join-array/6)
 * [Truncating numbers](http://jsperf.com/flooring-a-number)
 * [Object.create vs new](http://jsperf.com/new-vs-object-create/6)
+* [Closures versus globals (and const)](http://jsperf.com/const-vs-var-in-closures)
 
 ## Performance minutiae for individual JS runtimes
 
