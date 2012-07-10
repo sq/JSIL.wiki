@@ -31,6 +31,7 @@ Local variables fall into three categories with decreasing performance character
 * Floating-point values are almost universally stored in the heap by V8 (which means each one is an allocation).
 * Any function containing a try/catch or try/finally is not optimized.
 * Functions that are too long (including comments and newlines/whitespace) are not inlined and may not be optimized.
+* Long-lived closures can hold onto variables from outer scopes that they never use, keeping them alive as garbage. To address this, set any outer scope variables you don't intend to use in the closure to <tt>null</tt> or <tt>undefined</tt>.
 
 ## Vaguely useful profiling tools
 
