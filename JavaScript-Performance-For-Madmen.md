@@ -12,17 +12,19 @@ JavaScript performance is terrifying and unpredictable. If you want things to ru
 ### SpiderMonkey/TraceMonkey/IonMonkey/JaegerMonkey (Mozilla Firefox)
 
 * Functions containing try/finally are run by the interpreter.
+* Any array instance that isn't initialized sequentially, or has non-indexed properties, gets deoptimized to a regular old Object (hash table). This includes adding a named property to an array after initializing it normally.
 
 Based on the [Type Inference paper](http://rfrn.org/~shu/drafts/ti.pdf):
 
 Local variables fall into three categories with decreasing performance characteristics:
-* The best kind of local variable is always the same type (all objects count as one type). Unfortunately, this includes the initial value, so 'var x; x = null;' is slower than 'var x = null'. Yep.
+* The best kind of local variable is always the same type (all objects count as one type). Unfortunately, this includes the initial value, so <tt>var x; x = null;</tt> is slower than <tt>var x = null</tt>. If possible, strive to ensure that all variables used for numeric computation are of this type.
 * The second best kind is, well, to quote the paper: " either strings or objects (but not both), and also at most one of the undefined, null, or a boolean value. "
 * The rest fall into the worst category and are even more expensive than the first two.
 
 ### V8 (Google Chrome)
 
 * See http://www.youtube.com/watch?v=XAqIpGU8ZZk for various tips
+* Any array instance that is not sequentially initialized may end up as a 'sparse array', which is basically a hash table. Whether or not this happens is based on some heuristics based on the size of the array and its capacity. (Note that named properties can live in an array, unlike SpiderMonkey)
 * [This page](http://www.chromium.org/developers/how-tos/run-chromium-with-flags/) describes how to pass flags to the V8 runtime when starting chrome. There are some flags you can pass to cause the V8 runtime to tell you when it fails to optimize a function. Unfortunately, these do not seem to be documented on the wiki, so see the below blog post...
 * [This series of blog posts](http://floitsch.blogspot.com/2012/03/optimizing-for-v8-introduction.html) goes into depth on various V8 performance gotchas and describes how to diagnose some of the problems.
 * V8 cannot represent integers larger than 31 bits as an integer (they get promoted to floats).
