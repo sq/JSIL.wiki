@@ -16,6 +16,7 @@ JavaScript performance is terrifying and unpredictable. If you want things to ru
 ### V8 (Google Chrome)
 
 * See http://www.youtube.com/watch?v=XAqIpGU8ZZk for various tips
+* V8 cannot represent integers larger than 31 bits as an integer (they get promoted to floats).
 * Floating-point values are almost universally stored in the heap by V8 (which means each one is an allocation).
 * Any function containing a try/catch or try/finally is not optimized.
 * Functions that are too long (including comments and newlines/whitespace) are not inlined and may not be optimized.
