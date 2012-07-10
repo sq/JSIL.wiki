@@ -20,7 +20,7 @@ JavaScript performance is terrifying and unpredictable. If you want things to ru
 Based on the [Type Inference paper](http://rfrn.org/~shu/drafts/ti.pdf):
 
 Local variables fall into three categories with decreasing performance characteristics:
-* The best kind of local variable is always the same type (all objects count as one type). Unfortunately, this includes the initial value, so <tt>var x; x = null;</tt> is slower than <tt>var x = null</tt>. If possible, strive to ensure that all variables used for numeric computation are of this type.
+* The best kind of local variable is always the same type (all objects count as one type). Unfortunately, this includes the initial value, so <tt>var x; x = null;</tt> is slower than <tt>var x = null</tt>. If possible, strive to ensure that all variables used for numeric computation are of this type. Note that in many cases the optimizer will be able to convert the first slow example statement into the faster one - but in more complex functions it may not be able to do so.
 * The second best kind is, well, to quote the paper: " either strings or objects (but not both), and also at most one of the undefined, null, or a boolean value. "
 * The rest fall into the worst category and are even more expensive than the first two.
 
