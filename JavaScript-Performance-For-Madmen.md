@@ -26,10 +26,10 @@ JavaScript performance is terrifying and unpredictable. If you want things to ru
 ### Mozilla Firefox
 
 * [SPS](https://developer.mozilla.org/en/Performance/Profiling_with_the_Built-in_Profiler): Currently only supports native profiling; JS profiling support forthcoming. Lets you share profiles on the web with other people! Amazing! It's a sampling profiler, so accuracy is poor, but reportedly you can adjust the sampling rate to get much better accuracy.
-* [JIT Inspector](https://addons.mozilla.org/en-US/firefox/addon/jit-inspector/): Completely inscrutable unless you read [this PDF](http://rfrn.org/~shu/drafts/ti.pdf), at which point it is only partially inscrutable. Also, doesn't display actual numbers anywhere or let you save profiles...) Activating this deoptimizes your JS!
+* [JIT Inspector](https://addons.mozilla.org/en-US/firefox/addon/jit-inspector/: Completely inscrutable unless you read [this PDF](http://rfrn.org/~shu/drafts/ti.pdf), at which point it is only partially inscrutable. Also, doesn't display actual numbers anywhere or let you save profiles...) **Activating this deoptimizes your JS!**
 * [Firebug](http://getfirebug.com/): If you can get the profiler to work instead of crashing the browser entirely, apparently it's pretty good. I've never gotten it to work.
 
 ### Google Chrome
 
-* [Web Inspector's Profiles tab](https://developers.google.com/chrome-developer-tools/docs/profiles): This is a sampling profiler with poor accuracy that often omits entire native call paths from your profiles, so the data is often a lie. Simply opening the Web Inspector deoptimizes your JS, and activating the profiler double-deoptimizes it.
+* [Web Inspector's Profiles tab](https://developers.google.com/chrome-developer-tools/docs/profiles): This is a sampling profiler with poor accuracy that often omits entire native call paths from your profiles, so the data is often a lie. **Simply opening the Web Inspector deoptimizes your JS, and activating the profiler double-deoptimizes it.**
 * [chrome://tracing/](chrome://tracing/): You can instrument your JS to show up here via console.time/console.timeEnd. Can only trace a few seconds at a time, but is fairly accurate. You can save/load traces.
