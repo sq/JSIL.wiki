@@ -20,3 +20,16 @@ JavaScript performance is terrifying and unpredictable. If you want things to ru
 * Floating-point values are almost universally stored in the heap by V8 (which means each one is an allocation).
 * Any function containing a try/catch or try/finally is not optimized.
 * Functions that are too long (including comments and newlines/whitespace) are not inlined and may not be optimized.
+
+## Vaguely useful profiling tools
+
+### Mozilla Firefox
+
+* [SPS](https://developer.mozilla.org/en/Performance/Profiling_with_the_Built-in_Profiler) (Currently only supports native profiling; JS profiling support forthcoming. Lets you share profiles on the web with other people! Amazing!)
+* [JIT Inspector](https://addons.mozilla.org/en-US/firefox/addon/jit-inspector/) (Completely inscrutable unless you read [this PDF](http://rfrn.org/~shu/drafts/ti.pdf), at which point it is only partially inscrutable. Also, doesn't display actual numbers anywhere or let you save profiles...)
+* [Firebug](http://getfirebug.com/) (if you can get the profiler to work instead of crashing the browser entirely)
+
+### Google Chrome
+
+* Web Inspector's Profiler tab (This is a sampling profiler with poor accuracy that often omits entire native call paths from your profiles, so the data is often a lie)
+* [chrome://tracing/](chrome://tracing/) (You can instrument your JS to show up here via console.time/console.timeEnd)
