@@ -31,5 +31,5 @@ JavaScript performance is terrifying and unpredictable. If you want things to ru
 
 ### Google Chrome
 
-* Web Inspector's Profiler tab (This is a sampling profiler with poor accuracy that often omits entire native call paths from your profiles, so the data is often a lie)
+* [Web Inspector's Profiles tab](https://developers.google.com/chrome-developer-tools/docs/profiles) (This is a sampling profiler with poor accuracy that often omits entire native call paths from your profiles, so the data is often a lie)
 * [chrome://tracing/](chrome://tracing/) (You can instrument your JS to show up here via console.time/console.timeEnd)
