@@ -13,6 +13,9 @@ JavaScript performance is terrifying and unpredictable. If you want things to ru
 
 * Functions containing try/finally are run by the interpreter.
 
+Based on the [Type Inference paper](http://rfrn.org/~shu/drafts/ti.pdf):
+* Local variables that have multiple observed types that exist in different type categories result in a performance hit. For example, while 'null' and '0' and 'false' and 'undefined' are all different types, they are in the same type category, so if a local variable starts out as undefined and then is changed to false, you get a perf hit. See the paper for more detail.
+
 ### V8 (Google Chrome)
 
 * See http://www.youtube.com/watch?v=XAqIpGU8ZZk for various tips
