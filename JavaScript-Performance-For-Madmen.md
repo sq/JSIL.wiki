@@ -6,3 +6,15 @@ JavaScript performance is terrifying and unpredictable. If you want things to ru
 * [String concatenation versus array.join](http://jsperf.com/append-string-vs-join-array/6)
 * [Truncating numbers](http://jsperf.com/flooring-a-number)
 * [Object.create vs new](http://jsperf.com/new-vs-object-create/6)
+
+## Performance minutiae for individual JS runtimes
+
+### SpiderMonkey/TraceMonkey/IonMonkey/JaegerMonkey (Mozilla Firefox)
+
+* Functions containing try/finally are run by the interpreter.
+
+### V8 (Google Chrome)
+
+* See http://www.youtube.com/watch?v=XAqIpGU8ZZk for various tips
+* Any function containing a try/catch or try/finally is not optimized.
+* Functions that are too long (including comments and newlines/whitespace) are not inlined and may not be optimized.
