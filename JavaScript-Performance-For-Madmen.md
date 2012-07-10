@@ -7,6 +7,7 @@ JavaScript performance is terrifying and unpredictable. If you want things to ru
 * [Truncating numbers](http://jsperf.com/flooring-a-number)
 * [Object.create vs new](http://jsperf.com/new-vs-object-create/6)
 * [Closures versus globals (and const)](http://jsperf.com/const-vs-var-in-closures)
+* [Deeply nested property fetches](http://jsperf.com/deeply-nested-property-fetches/2)
 
 ## Performance minutiae for individual JS runtimes
 
