@@ -1,0 +1,4 @@
+JavaScript performance is terrifying and unpredictable. If you want things to run fast, you'll need a dowsing rod, but these test cases might help:
+
+[Object.defineProperty versus regular property assignment](http://jsperf.com/defineproperty-vs-regular-property)
+[Performance hit for initializing properties in different orders in your constructor (Hidden Classes)](http://jsperf.com/hidden-classes/5)
