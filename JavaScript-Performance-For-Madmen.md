@@ -11,7 +11,7 @@ JavaScript performance is terrifying and unpredictable. If you want things to ru
 
 ### SpiderMonkey/TraceMonkey/IonMonkey/JaegerMonkey (Mozilla Firefox)
 
-* Functions containing try/finally are run by the interpreter.
+* Functions containing <tt>try { } finally { }</tt> are run by the interpreter (and never optimized).
 * Any array instance that isn't initialized sequentially, or has non-indexed properties, gets deoptimized to a regular old Object (hash table). This includes adding a named property to an array after initializing it normally.
 
 Based on the [Type Inference paper](http://rfrn.org/~shu/drafts/ti.pdf):
@@ -29,7 +29,7 @@ Local variables fall into three categories with decreasing performance character
 * [This series of blog posts](http://floitsch.blogspot.com/2012/03/optimizing-for-v8-introduction.html) goes into depth on various V8 performance gotchas and describes how to diagnose some of the problems.
 * V8 cannot represent integers larger than 31 bits as an integer (they get promoted to floats).
 * Floating-point values are almost universally stored in the heap by V8 (which means each one is an allocation).
-* Any function containing a try/catch or try/finally is not optimized.
+* Any function containing a <tt>try { }</tt> block is never optimized (regardless of whether it has any <tt>catch</tt> or <tt>finally</tt> blocks).
 * Functions that are too long (including comments and newlines/whitespace) are not inlined and may not be optimized.
 * Long-lived closures can hold onto variables from outer scopes that they never use, keeping them alive as garbage. To address this, set any outer scope variables you don't intend to use in the closure to <tt>null</tt> or <tt>undefined</tt>.
 
