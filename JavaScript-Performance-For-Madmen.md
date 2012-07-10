@@ -16,6 +16,8 @@ JavaScript performance is terrifying and unpredictable. If you want things to ru
 ### V8 (Google Chrome)
 
 * See http://www.youtube.com/watch?v=XAqIpGU8ZZk for various tips
+* [This page](http://www.chromium.org/developers/how-tos/run-chromium-with-flags/) describes how to pass flags to the V8 runtime when starting chrome. There are some flags you can pass to cause the V8 runtime to tell you when it fails to optimize a function. Unfortunately, these do not seem to be documented on the wiki, so see the below blog post...
+* [This series of blog posts](http://floitsch.blogspot.com/2012/03/optimizing-for-v8-introduction.html) goes into depth on various V8 performance gotchas and describes how to diagnose some of the problems.
 * V8 cannot represent integers larger than 31 bits as an integer (they get promoted to floats).
 * Floating-point values are almost universally stored in the heap by V8 (which means each one is an allocation).
 * Any function containing a try/catch or try/finally is not optimized.
