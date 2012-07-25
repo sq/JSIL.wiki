@@ -42,7 +42,7 @@ Local variables fall into three categories with decreasing performance character
 
 ### Mozilla Firefox
 
-* [SPS](https://developer.mozilla.org/en/Performance/Profiling_with_the_Built-in_Profiler): Currently only supports native profiling; JS profiling support forthcoming. Lets you share profiles on the web with other people! Amazing! It's a sampling profiler, so accuracy is poor, but reportedly you can adjust the sampling rate to get much better accuracy.
+* [SPS](https://developer.mozilla.org/en/Performance/Profiling_with_the_Built-in_Profiler): A sampling profiler that can record mixed native/JavaScript stacks so you can see why a particular JS function is slow. Lets you share profiles on the web with other people! Amazing! Default accuracy is somewhat low, but you can adjust the sampling rate and recording size in about:config.
 * [JIT Inspector](https://addons.mozilla.org/en-US/firefox/addon/jit-inspector/): Tells you various things about what the SpiderMonkey JIT believes about your code (and to an extent, how it is performing). Completely inscrutable unless you read [this PDF](http://rfrn.org/~shu/drafts/ti.pdf), at which point it is only partially inscrutable. Also, doesn't display actual numbers anywhere or let you save profiles... **Activating this deoptimizes your JS!**
 * [Firebug](http://getfirebug.com/): If you can get the profiler to work instead of crashing the browser entirely, apparently it's pretty good. I've never gotten it to work.
 
