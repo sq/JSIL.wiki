@@ -9,6 +9,7 @@ JavaScript performance is terrifying and unpredictable. If you want things to ru
 * [Closures versus globals (and const)](http://jsperf.com/const-vs-var-in-closures) [![Mozilla Bug Report](https://bugzilla.mozilla.org/favicon.ico)](https://bugzilla.mozilla.org/show_bug.cgi?id=610296)
 * [Deeply nested property fetches](http://jsperf.com/deeply-nested-property-fetches/3) [![Mozilla Bug Report](https://bugzilla.mozilla.org/favicon.ico)](https://bugzilla.mozilla.org/show_bug.cgi?id=772329)
 * [Try blocks deoptimizing functions](http://jsperf.com/try-block-deoptimization)
+* [Inconsistent hidden classes deoptimizing functions](http://jsperf.com/function-hidden-classes)
 
 ## Performance minutiae for individual JS runtimes
 
