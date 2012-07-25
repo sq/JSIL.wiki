@@ -36,7 +36,7 @@ Local variables fall into three categories with decreasing performance character
 * Any function containing a <tt>try { }</tt> block is never optimized (regardless of whether it has any <tt>catch</tt> or <tt>finally</tt> blocks).
 * Functions that are too long (including comments and newlines/whitespace) are not inlined and may not be optimized.
 * Long-lived closures can hold onto variables from outer scopes that they never use, keeping them alive as garbage. To address this, set any outer scope variables you don't intend to use in the closure to <tt>null</tt> or <tt>undefined</tt>.
-* Calling functions with different hidden classes from a single call site will deoptimize the call site. Setting/removing properties on a function instance (like debugName, displayName, or toString) will cause its hidden class to diverge from built-in functions. Some built-in functions like the result of .bind() also have different classes from normal functions. Strict mode functions have different hidden classes from non-strict functions. See [this example](http://jsperf.com/function-hidden-classes).
+* Calling functions with different hidden classes from a single call site will deoptimize the call site. Setting/removing properties on a function instance (like <tt>debugName</tt>, <tt>displayName</tt>, or <tt>toString</tt>) will cause its hidden class to diverge from built-in functions. Some built-in functions like the result of <tt>.bind()</tt> also have different classes from normal functions. Strict mode functions have different hidden classes from non-strict functions. See [this example](http://jsperf.com/function-hidden-classes).
 
 ## Vaguely useful profiling tools
 
