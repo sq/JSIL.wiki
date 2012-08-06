@@ -11,6 +11,7 @@ JavaScript performance is terrifying and unpredictable. If you want things to ru
 * [Try blocks deoptimizing functions](http://jsperf.com/try-block-deoptimization)
 * [Inconsistent hidden classes deoptimizing functions](http://jsperf.com/function-hidden-classes)
 * [Code duplication = faster JS](http://jsperf.com/code-duplication-is-faster)
+* [Properties are much slower than functions](http://jsperf.com/property-overhead)
 
 ## Performance minutiae for individual JS runtimes
 
