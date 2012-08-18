@@ -21,7 +21,7 @@ The ProfileSettings dictionary can contain the following setting keys:
 
 <table>
   <tr><th>Key</th><th>Type</th><th>Default Value</th><th>Description</th></tr>
-  <tr><td><tt>ContentOutputDirectory</tt></td><td>String</th><td><tt>null</tt></td><td>If specified, sets the location for converted XNA content. If this is not set, no content will be converted! A good choice is <tt>"%configdirectory%/Content"</tt>.</td></tr>
+  <tr><td><tt>ContentOutputDirectory</tt></td><td>String</th><td><tt>null</tt></td><td>If specified, sets the location for converted XNA content. If this is not set, no content will be converted! A good choice is <tt>"%configdirectory%/Content"</tt>. Supports [[Variable Expansion]].</td></tr>
   <tr>
     <td><tt>JPEGQuality</tt></td>
     <td>Integer</td>
