@@ -11,7 +11,7 @@ When combined with the appropriate application manifests (**Foo.exe.manifest.js*
 In addition to the standard configuration options for JSILc, the XNA profiles have additional options that you can set by adding a 'ProfileSettings' key to your configuration file, like so:
 
     {
-      "OutputDirectory": "%configpath%",
+      "OutputDirectory": "%configdirectory%",
       "ProfileSettings": {
         ...
       }
@@ -21,7 +21,7 @@ The ProfileSettings dictionary can contain the following setting keys:
 
 <table>
   <tr><th>Key</th><th>Type</th><th>Default Value</th><th>Description</th></tr>
-  <tr><td><tt>ContentOutputDirectory</tt></td><td>String</th><td><tt>null</tt></td><td>If specified, sets the location for converted XNA content. If this is not set, no content will be converted! A good choice is <tt>"%configpath%/Content"</tt>.</td></tr>
+  <tr><td><tt>ContentOutputDirectory</tt></td><td>String</th><td><tt>null</tt></td><td>If specified, sets the location for converted XNA content. If this is not set, no content will be converted! A good choice is <tt>"%configdirectory%/Content"</tt>.</td></tr>
   <tr>
     <td><tt>JPEGQuality</tt></td>
     <td>Integer</td>
