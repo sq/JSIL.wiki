@@ -23,11 +23,15 @@ Note that, if you ever need to update your local copy of the source code, you ca
 
 ## Building and Running JSIL
 Now that you have the source code, open JSIL.sln with Microsoft Visual C# 2010 (Express is fine).
-Press F6 to build all projects in the solution. Hopefully this will work for you without errors, if you pulled the source code properly. If you receive errors regarding stuff like "XNA", you likely need to install the appropriate version of XNA.
+Press F6 to build all projects in the solution. Hopefully this will work for you without errors, if you pulled the source code properly.
+If you see errors regarding the XNA profiles or proxies projects, you can feel free to disable build for those projects, unless you intend to translate XNA games.
+If you see errors regarding the build for Tests or SmokeTests, you can feel free to disable build for those projects. They are only needed for working on JSIL itself.
+
 If the build succeeded, you should see a message on the bottom left stating so. Also your output window will say something like this: 
 
     ========== Build: 11 succeeded or up-to-date, 0 failed, 0 skipped ==========
-If anything ends up failing, you should resolve those because JSIL will likely not work as intended. If anything is skipped, you may need to change your build configuration defaults in Visual Studios (Build->Configuration Manager). For some build configurations, it will say you are trying to run an older version of a library. This is generally OK but resolving this could save you some headaches.
+
+If anything ends up failing, you should resolve those build failures because JSIL will likely not work as intended. Ensure that you built for either Debug x86 or Release x86 (other configurations will not work).
 
 If everything is working as intended, pressing F5 to run JSIL will bring up a command prompt window, send some text through, and then close without an error. Example in output window: (obviously your process ID will likely be different)
 
