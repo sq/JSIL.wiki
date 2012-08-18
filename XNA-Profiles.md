@@ -91,6 +91,8 @@ The file setting is a string containing one or more **Keyword Settings**. The av
     <td>Disables PNGQuant for this file. This is useful if the dithering artifacts produced by PNGQuant are too severe on particular images.</td></tr>
 </table>
 
+You can also use [[Variable Expansion]] to assign a friendly name to a group of settings that you wish to apply to multiple files - i.e. define a variable named <tt>ImageSettings</tt> and then put <tt>%ImageSettings%</tt> in the settings string for each of your images.
+
 ##Raw XNB Files
 For some file formats, it is difficult or impossible to serve them to a web browser in a format that has all of the features that the XNA Framework equivalent have - for example, <tt>SpriteFont</tt>s have numerous features that are difficult (if not impossible) to reproduce by serving up a regular TTF file, and <tt>Effect</tt>s have no browser equivalent.
 
