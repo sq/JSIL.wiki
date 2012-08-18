@@ -69,7 +69,7 @@ A configuration file is a single JSON dictionary. The dictionary can contain the
     <td><tt>OutputDirectory</tt></td>
     <td>String</td>
     <td><i>none</i></td>
-    <td>Specifies the location where all output JavaScript, Manifests and log files will be placed.</td>
+    <td>Specifies the location where all output JavaScript, Manifests and log files will be placed. Supports [[Variable Expansion]].</td>
   </tr>
 
   <tr>
