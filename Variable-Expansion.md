@@ -7,6 +7,10 @@ Please note that some of these variables are not always available. If you attemp
 <table>
   <tr><th>Variable Name</th><th>Description</th></tr>
   <tr>
+    <td><tt>JSILDirectory</tt></td>
+    <td>The location of JSILc.exe.</td>
+  </tr>
+  <tr>
     <td><tt>ConfigDirectory</tt></td>
     <td>The location of the last configuration file that was loaded. Configuration files typically load starting with the command line, then solution file configurations, then assembly file configurations.</td>
   </tr>
