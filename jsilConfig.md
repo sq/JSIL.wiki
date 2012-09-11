@@ -128,26 +128,26 @@ The jsilConfig object is a JSON-style dictionary. The following keys can be prov
   </tr>
 
   <tr><th colspan="4">Extension Hooks</th></tr>
-  <tr><th>Key</th><th>Arguments</th><th>Description</th></tr>
+  <tr><th>Key</th><th>Arguments</th><th colspan="2">Description</th></tr>
   <tr>
     <td><tt>getScreenDimensions</tt></td>
     <td><tt>void</tt></td>
-    <td>If provided, this function should return an array containing the width and height of the screen. This allows you to control the screen dimensions seen by consumers of the Windows Forms and XNA APIs.</td>
+    <td colspan="2">If provided, this function should return an array containing the width and height of the screen. This allows you to control the screen dimensions seen by consumers of the Windows Forms and XNA APIs.</td>
   </tr>
   <tr>
     <td><tt>reportFps</tt></td>
     <td><tt>drawsPerSecond, updatesPerSecond, cacheSize, isWebGL</tt></td>
-    <td>If provided, this function is called once per second with information on the current performance of the running game.</td>
+    <td colspan="2">If provided, this function is called once per second with information on the current performance of the running game.</td>
   </tr>
   <tr>
     <td><tt>onLoadFailure</tt></td>
     <td><tt>path, errorText</tt></td>
-    <td>If provided, this function is called once each time a file fails to load.</td>
+    <td colspan="2">If provided, this function is called once each time a file fails to load.</td>
   </tr>
   <tr>
     <td><tt>onLoadFailed</tt></td>
     <td><tt>loadFailures</tt></td>
-    <td>If provided, this function is called once at the end of the loading process if any part of the load failed. The loadFailures argument is an array containing information on all of the failures. You can use this callback to present simple information to the user informing them that the load failed and suggesting solutions.</td>
+    <td colspan="2">If provided, this function is called once at the end of the loading process if any part of the load failed. The loadFailures argument is an array containing information on all of the failures. You can use this callback to present simple information to the user informing them that the load failed and suggesting solutions.</td>
   </tr>
 
 </table>
