@@ -55,7 +55,7 @@ Go to Visual Studios; Right Click "Compiler" in the solution explorer, and click
 
 _(This section is currently under construction, so consider it an information dump until it is completed and organized.)_
 
-It is currently advised to run your compiled javascript using the scaffolding of the examples hosted on JSIL.org, such as the xna3.1 platformer. 
+For a starting point, use the HTML template in [this gist](https://gist.github.com/3702486). For more complex use cases, take a look at the various JSIL examples.
 
 Include 
 
