@@ -81,5 +81,17 @@ The jsilConfig object is a JSON-style dictionary. The following keys can be prov
     <td><tt></tt></td>
     <td>If an XNA version is specified, JSIL support libraries for that version of XNA will be loaded. Supported versions are <tt>3</tt> and <tt>4</tt>.</td>
   </tr>
+  <tr>
+    <td><tt>readOnlyStorage</tt></td>
+    <td>Boolean</td>
+    <td><tt>false</tt></td>
+    <td>If true, the JSIL support libraries for read-only filesystem emulation will be loaded. Read-only filesystem emulation exposes all your application's files in a virtual filesystem that you can access with the standard .NET File APIs.</td>
+  </tr>
+  <tr>
+    <td><tt>localStorage</tt></td>
+    <td>Boolean</td>
+    <td><tt>false</tt></td>
+    <td>If true, the JSIL support libraries for localStorage filesystem emulation will be loaded. localStorage filesystem emulation provides a writable filesystem that you can access with the standard .NET File APIs that is automatically saved by the user's browser in localStorage.</td>
+  </tr>
 
 </table>
