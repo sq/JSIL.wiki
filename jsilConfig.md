@@ -52,6 +52,12 @@ The jsilConfig object is a JSON-style dictionary. The following keys can be prov
   <tr><th colspan="4">Optional Features</th></tr>
   <tr><th>Key</th><th>Type</th><th>Default Value</th><th>Description</th></tr>
   <tr>
+    <td><tt>CORS</tt></td>
+    <td>Boolean</td>
+    <td><tt>false</tt></td>
+    <td>If true, turns on required support for Cross Origin Resource Sharing. You will need this to load assets (like images or sounds) from a server different than the one hosting your game. Note that many browsers still do not support this.</td>
+  </tr>
+  <tr>
     <td><tt>printStackTrace</tt></td>
     <td>Boolean</td>
     <td><tt>false</tt></td>
@@ -92,6 +98,19 @@ The jsilConfig object is a JSON-style dictionary. The following keys can be prov
     <td>Boolean</td>
     <td><tt>false</tt></td>
     <td>If true, the JSIL support libraries for localStorage filesystem emulation will be loaded. localStorage filesystem emulation provides a writable filesystem that you can access with the standard .NET File APIs that is automatically saved by the user's browser in localStorage. The XNA <tt>StorageDevice</tt>/<tt>StorageContainer</tt> APIs will also utilize this to save games.</td>
+  </tr>
+
+  <tr><th colspan="4">Extension Hooks</th></tr>
+  <tr><th>Key</th><th>Arguments</th><th>Description</th></tr>
+  <tr>
+    <td><tt>getScreenDimensions</tt></td>
+    <td><tt>void</tt></td>
+    <td>If provided, this function should return an array containing the width and height of the screen. This allows you to control the screen dimensions seen by consumers of the Windows Forms and XNA APIs.</td>
+  </tr>
+  <tr>
+    <td><tt>reportFps</tt></td>
+    <td><tt>drawsPerSecond, updatesPerSecond, cacheSize, isWebGL</tt></td>
+    <td>If provided, this function is called once per second with information on the current performance of the running game.</td>
   </tr>
 
 </table>
