@@ -134,33 +134,35 @@ The jsilConfig object is a JSON-style dictionary. The following keys can be prov
     <td><tt>false</tt></td>
     <td>If true, the JSIL support libraries for localStorage filesystem emulation will be loaded. localStorage filesystem emulation provides a writable filesystem that you can access with the standard .NET File APIs that is automatically saved by the user's browser in localStorage. The XNA <tt>StorageDevice</tt>/<tt>StorageContainer</tt> APIs will also utilize this to save games.</td>
   </tr>
+</table>
 
-  <tr><th colspan="4">Extension Hooks</th></tr>
-  <tr><th>Key</th><th>Arguments</th><th colspan="2">Description</th></tr>
+<table>
+  <tr><th colspan="3">Extension Hooks</th></tr>
+  <tr><th>Key</th><th>Arguments</th><th>Description</th></tr>
   <tr>
     <td><tt>getScreenDimensions</tt></td>
     <td><tt>void</tt></td>
-    <td colspan="2">If provided, this function should return an array containing the width and height of the screen. This allows you to control the screen dimensions seen by consumers of the Windows Forms and XNA APIs.</td>
+    <td>If provided, this function should return an array containing the width and height of the screen. This allows you to control the screen dimensions seen by consumers of the Windows Forms and XNA APIs.</td>
   </tr>
   <tr>
     <td><tt>reportFps</tt></td>
     <td><tt>drawsPerSecond, updatesPerSecond, cacheSize, isWebGL</tt></td>
-    <td colspan="2">If provided, this function is called once per second with information on the current performance of the running game.</td>
+    <td>If provided, this function is called once per second with information on the current performance of the running game.</td>
   </tr>
   <tr>
     <td><tt>updateProgressBar</tt></td>
     <td><tt>prefix, suffix, bytesLoaded, bytesTotal</tt></td>
-    <td colspan="2">If provided, this function is called to update the loading progress bar. Prefix and suffix are strings that provide more information on the state of the loading process. bytesLoaded and bytesTotal represent the progress of the load. Note that loads currently have multiple stages so you will see progress go from 0 to 100% at least twice.</td>
+    <td>If provided, this function is called to update the loading progress bar. Prefix and suffix are strings that provide more information on the state of the loading process. bytesLoaded and bytesTotal represent the progress of the load. Note that loads currently have multiple stages so you will see progress go from 0 to 100% at least twice.</td>
   </tr>
   <tr>
     <td><tt>onLoadFailure</tt></td>
     <td><tt>path, errorText</tt></td>
-    <td colspan="2">If provided, this function is called once each time a file fails to load.</td>
+    <td>If provided, this function is called once each time a file fails to load.</td>
   </tr>
   <tr>
     <td><tt>onLoadFailed</tt></td>
     <td><tt>loadFailures</tt></td>
-    <td colspan="2">If provided, this function is called once at the end of the loading process if any part of the load failed. The loadFailures argument is an array containing information on all of the failures. You can use this callback to present simple information to the user informing them that the load failed and suggesting solutions.</td>
+    <td>If provided, this function is called once at the end of the loading process if any part of the load failed. The loadFailures argument is an array containing information on all of the failures. You can use this callback to present simple information to the user informing them that the load failed and suggesting solutions.</td>
   </tr>
 
 </table>
