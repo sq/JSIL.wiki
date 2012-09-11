@@ -63,5 +63,23 @@ The jsilConfig object is a JSON-style dictionary. The following keys can be prov
     <td><tt>false</tt></td>
     <td>If true, webgl-2d will be loaded and used if available to accelerate graphics rendering (instead of HTML5 Canvas). WebGL-2D provides superior performance for games that use lots of color multiplication.</td>
   </tr>
+  <tr>
+    <td><tt>gamepad</tt></td>
+    <td>Boolean</td>
+    <td><tt>false</tt></td>
+    <td>If true, gamepad.js will be loaded to provide support for XBox 360 controllers in compatible browsers on compatible PCs.</td>
+  </tr>
+  <tr>
+    <td><tt>winForms</tt></td>
+    <td>Boolean</td>
+    <td><tt>false</tt></td>
+    <td>If true, the JSIL support libraries for System.Windows.Forms and System.Drawing will be loaded.</td>
+  </tr>
+  <tr>
+    <td><tt>xna</tt></td>
+    <td>Integer</td>
+    <td><tt></tt></td>
+    <td>If an XNA version is specified, JSIL support libraries for that version of XNA will be loaded. Supported versions are <tt>3</tt> and <tt>4</tt>.</td>
+  </tr>
 
 </table>
