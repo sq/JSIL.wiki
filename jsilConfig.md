@@ -4,6 +4,14 @@ The JSIL script loader (contained in <tt>JSIL.js</tt>) is responsible for loadin
 The jsilConfig object is a JSON-style dictionary. The following keys can be provided:
 
 <table>
+  <tr><th>Key</th><th>Type</th><th>Default Value</th><th>Description</th></tr>
+  <tr>
+    <td><tt>manifests</tt></td>
+    <td>Array</td>
+    <td><tt>[]</tt></td>
+    <td>A list of manifests to load. You typically want to include the name of your application in this list (<tt>"Foo.exe"</tt>) along with any other assemblies or content projects you want to load (<tt>"Content/FooContent.contentproj"</tt>).</td>
+  </tr>
+
   <tr><th colspan="4">Search Paths</th></tr>
   <tr><th>Key</th><th>Type</th><th>Default Value</th><th>Description</th></tr>
   <tr>
