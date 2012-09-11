@@ -49,6 +49,33 @@ The jsilConfig object is a JSON-style dictionary. The following keys can be prov
     <td></td>
   </tr>
 
+  <tr><th colspan="4">Default UI</th></tr>
+  <tr><th>Key</th><th>Type</th><th>Default Value</th><th>Description</th></tr>
+  <tr>
+    <td><tt>showProgressBar</tt></td>
+    <td>Boolean</td>
+    <td><tt>false</tt></td>
+    <td>If true, shows a basic progress bar while loading.</td>
+  </tr>
+  <tr>
+    <td><tt>showFullscreenButton</tt></td>
+    <td>Boolean</td>
+    <td><tt>false</tt></td>
+    <td>If true, shows a button to allow the user to enter HTML5 Full Screen mode, if available.</td>
+  </tr>
+  <tr>
+    <td><tt>showStats</tt></td>
+    <td>Boolean</td>
+    <td><tt>false</tt></td>
+    <td>If true, shows basic performance statistics in an element with <tt>id="stats"</tt>.</td>
+  </tr>
+  <tr>
+    <td><tt>graphicalStats</tt></td>
+    <td>Boolean</td>
+    <td><tt>false</tt></td>
+    <td>If true, replaces the textual stats display with a simplified graphical display.</td>
+  </tr>
+
   <tr><th colspan="4">Optional Features</th></tr>
   <tr><th>Key</th><th>Type</th><th>Default Value</th><th>Description</th></tr>
   <tr>
@@ -111,6 +138,16 @@ The jsilConfig object is a JSON-style dictionary. The following keys can be prov
     <td><tt>reportFps</tt></td>
     <td><tt>drawsPerSecond, updatesPerSecond, cacheSize, isWebGL</tt></td>
     <td>If provided, this function is called once per second with information on the current performance of the running game.</td>
+  </tr>
+  <tr>
+    <td><tt>onLoadFailure</tt></td>
+    <td><tt>path, errorText</tt></td>
+    <td>If provided, this function is called once each time a file fails to load.</td>
+  </tr>
+  <tr>
+    <td><tt>onLoadFailed</tt></td>
+    <td><tt>loadFailures</tt></td>
+    <td>If provided, this function is called once at the end of the loading process if any part of the load failed. The loadFailures argument is an array containing information on all of the failures. You can use this callback to present simple information to the user informing them that the load failed and suggesting solutions.</td>
   </tr>
 
 </table>
