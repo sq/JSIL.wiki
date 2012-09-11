@@ -21,13 +21,13 @@ The jsilConfig object is a JSON-style dictionary. The following keys can be prov
     <td><tt>scriptRoot</tt></td>
     <td>String</td>
     <td><tt>""</tt></td>
-    <td></td>
+    <td>Where JSIL looks for application scripts.</td>
   </tr>
   <tr>
     <td><tt>fileRoot</tt></td>
     <td>String</td>
     <td><tt>""</tt></td>
-    <td></td>
+    <td>Where JSIL looks for raw files included with your application.</td>
   </tr>
   <tr>
     <td><tt>assetRoot</tt></td>
@@ -39,7 +39,7 @@ The jsilConfig object is a JSON-style dictionary. The following keys can be prov
     <td><tt>contentRoot</tt></td>
     <td>String</td>
     <td><tt>"Content/"</tt></td>
-    <td></td>
+    <td>Where JSIL looks for XNA content (<tt>.xnb</tt> files and the like)</td>
   </tr>
   <tr>
     <td><tt>fileVirtualRoot</tt></td>
