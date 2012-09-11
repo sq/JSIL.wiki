@@ -46,7 +46,7 @@ The jsilConfig object is a JSON-style dictionary. The following keys can be prov
     <td><tt>fileVirtualRoot</tt></td>
     <td>String</td>
     <td><tt>fileRoot</tt><i> or </i><tt>""</tt></td>
-    <td></td>
+    <td>If <tt>readOnlyStorage</tt> is enabled, this controls the root directory where all your files are available. You may need to fiddle with this to reproduce the way your application is normally laid out on disk.</td>
   </tr>
 
   <tr><th colspan="4">Default UI</th></tr>
