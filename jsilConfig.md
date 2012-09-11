@@ -4,6 +4,7 @@ The JSIL script loader (contained in <tt>JSIL.js</tt>) is responsible for loadin
 The jsilConfig object is a JSON-style dictionary. The following keys can be provided:
 
 <table>
+  <tr><th colspan="4">Search Paths</th></tr>
   <tr><th>Key</th><th>Type</th><th>Default Value</th><th>Description</th></tr>
   <tr>
     <td><tt>libraryRoot</tt></td>
@@ -48,5 +49,19 @@ The jsilConfig object is a JSON-style dictionary. The following keys can be prov
     <td></td>
   </tr>
 
+  <tr><th colspan="4">Optional Features</th></tr>
+  <tr><th>Key</th><th>Type</th><th>Default Value</th><th>Description</th></tr>
+  <tr>
+    <td><tt>printStackTrace</tt></td>
+    <td>Boolean</td>
+    <td><tt>false</tt></td>
+    <td>If true, printStackTrace.js will be loaded to provide more detailed stack traces for errors in your application. This can be useful for debugging but comes with a performance penalty.</td>
+  </tr>
+  <tr>
+    <td><tt>webgl2d</tt></td>
+    <td>Boolean</td>
+    <td><tt>false</tt></td>
+    <td>If true, webgl-2d will be loaded and used if available to accelerate graphics rendering (instead of HTML5 Canvas). WebGL-2D provides superior performance for games that use lots of color multiplication.</td>
+  </tr>
 
 </table>
