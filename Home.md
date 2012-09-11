@@ -66,7 +66,7 @@ Include
       </script>
       <script src="../Libraries/JSIL.js" type="text/javascript"></script>    
 
-In your page directly in order to get the core JSIL libraries and browser preloader. The 'jsilConfig' variable contains various preferences to configure the preloader (to see what they are, read the source to JSIL.js or look at the examples).
+In your page directly in order to get the core JSIL libraries and browser preloader. The 'jsilConfig' variable contains various preferences to configure the preloader. See [this page](https://github.com/kevingadd/JSIL/wiki/jsilConfig) for more information on the preferences available.
 
 The browser preloader uses configurable locations when loading particular types of assets.
 
