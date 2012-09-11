@@ -140,6 +140,11 @@ The jsilConfig object is a JSON-style dictionary. The following keys can be prov
     <td colspan="2">If provided, this function is called once per second with information on the current performance of the running game.</td>
   </tr>
   <tr>
+    <td><tt>updateProgressBar</tt></td>
+    <td><tt>prefix, suffix, bytesLoaded, bytesTotal</tt></td>
+    <td colspan="2">If provided, this function is called to update the loading progress bar. Prefix and suffix are strings that provide more information on the state of the loading process. bytesLoaded and bytesTotal represent the progress of the load. Note that loads currently have multiple stages so you will see progress go from 0 to 100% at least twice.</td>
+  </tr>
+  <tr>
     <td><tt>onLoadFailure</tt></td>
     <td><tt>path, errorText</tt></td>
     <td colspan="2">If provided, this function is called once each time a file fails to load.</td>
