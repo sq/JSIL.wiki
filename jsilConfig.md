@@ -6,6 +6,18 @@ The jsilConfig object is a JSON-style dictionary. The following keys can be prov
 <table>
   <tr><th>Key</th><th>Type</th><th>Default Value</th><th>Description</th></tr>
   <tr>
+    <td><tt>libraryRoot</tt></td>
+    <td>String</td>
+    <td><tt>"../Libraries/"</tt></td>
+    <td>Where JSIL looks for libraries (like <tt>JSIL.Bootstrap</tt>).</td>
+  </tr>
+  <tr>
+    <td><tt>manifestRoot</tt></td>
+    <td>String</td>
+    <td><tt>""</tt></td>
+    <td>Where JSIL looks for manifests (like <tt>MyApp.manifest.js</tt>).</td>
+  </tr>
+  <tr>
     <td><tt>scriptRoot</tt></td>
     <td>String</td>
     <td><tt>""</tt></td>
