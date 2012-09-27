@@ -47,6 +47,8 @@ You can alternately invoke JSILc with the path to a Visual Studio solution file,
 
 Assuming nothing errors out, JSILc will load up your assemblies and their dependencies, translate them to javascript, and generate .js files in the current directory. We will use these javascript files to be able to run your program in a web browser.
 
+To control the way JSIL converts your application, or have it convert the assets used by an XNA game, you'll want to create a configuration file - the easiest way is to put a 'YOUR_FILENAME.sln.jsilconfig' next to your sln file so that it is automatically loaded. See [the wiki page on configuration files](https://github.com/kevingadd/JSIL/wiki/Configuration-Files) for more information.
+
 What if you want to test this quickly and rapidly from inside Visual Studio, without command prompt? 
 
 Go to Visual Studios; Right Click "Compiler" in the solution explorer, and click Properties. Click the Debug tab. You will see a textbox labelled "Command line arguments". Type in your filepath here (as demonstrated above). Save, and hit F5. JSIL should have ran, using the filepath you just provided as its first argument.
