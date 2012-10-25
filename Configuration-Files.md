@@ -119,6 +119,13 @@ A configuration file is a single JSON dictionary. The dictionary can contain the
     <td>If true, JSILc will attempt to use multiple threads for translation. This typically provides a 25-50% speedup per-core when decompiling .NET assemblies and optimizing output JavaScript. Note, however, that this may increase memory usage or cause you to hit bugs in the compiler, so you may wish to try turning it off if you run into problems.</td>
   </tr>
 
+  <tr>
+    <td><tt>FilenameEscapeRegex</tt></td>
+    <td>String</td>
+    <td><tt>null</tt></td>
+    <td>If specified, any characters matching this regex in output filenames will be replaced with underscores.</td>
+  </tr>
+
 </table>
 
 ## Assembly Settings
