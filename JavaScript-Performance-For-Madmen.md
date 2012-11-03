@@ -19,10 +19,11 @@ JavaScript performance is terrifying and unpredictable. If you want things to ru
 
 ### SpiderMonkey/TraceMonkey/IonMonkey/JaegerMonkey (Mozilla Firefox)
 
+* Wrapping integer arithmetic expressions in <tt>( ) | 0</tt> allows SpiderMonkey to be sure that you're doing integer arithmetic instead of floating-point arithmetic. This allows it to avoid checking for overflow and produce faster code in many cases.
 * Functions containing <tt>try { } finally { }</tt> are run by the interpreter (and never optimized).
 * Any array instance that isn't initialized sequentially, or has non-indexed properties, gets deoptimized to a regular old Object (hash table). This includes adding a named property to an array after initializing it normally.
 
-Based on the [Type Inference paper](http://rfrn.org/~shu/drafts/ti.pdf):
+Advice based on the [Type Inference paper](http://rfrn.org/~shu/drafts/ti.pdf), may no longer be accurate:
 
 Local variables fall into three categories with decreasing performance characteristics:
 * The best kind of local variable is always the same type (all objects count as one type). Unfortunately, this includes the initial value, so <tt>var x; x = null;</tt> is slower than <tt>var x = null</tt>. If possible, strive to ensure that all variables used for numeric computation are of this type. Note that in many cases the optimizer will be able to convert the first slow example statement into the faster one - but in more complex functions it may not be able to do so.
