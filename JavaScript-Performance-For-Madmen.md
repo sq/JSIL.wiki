@@ -15,11 +15,14 @@ JavaScript performance is terrifying and unpredictable. If you want things to ru
 * [Variable access performance (global vs local vs object member)](http://jsperf.com/variable-access-performance)
 * [Faster integer arithmetic with type hints](http://jsperf.com/emscripten-sum/5)
 
-## Performance minutiae for individual JS runtimes
+## Performance minutiae
+
+### Most JS runtimes
+
+* Wrapping integer arithmetic expressions in <tt>( ) | 0</tt> allows the runtime to be sure that you're doing integer arithmetic instead of floating-point arithmetic. This allows it to avoid checking for overflow and produce faster code in many cases.
 
 ### SpiderMonkey/TraceMonkey/IonMonkey/JaegerMonkey (Mozilla Firefox)
 
-* Wrapping integer arithmetic expressions in <tt>( ) | 0</tt> allows SpiderMonkey to be sure that you're doing integer arithmetic instead of floating-point arithmetic. This allows it to avoid checking for overflow and produce faster code in many cases.
 * Functions containing <tt>try { } finally { }</tt> are run by the interpreter (and never optimized).
 * Any array instance that isn't initialized sequentially, or has non-indexed properties, gets deoptimized to a regular old Object (hash table). This includes adding a named property to an array after initializing it normally.
 
