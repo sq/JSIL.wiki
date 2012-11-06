@@ -13,7 +13,7 @@ JavaScript performance is terrifying and unpredictable. If you want things to ru
 * [Code duplication = faster JS](http://jsperf.com/code-duplication-is-faster)
 * [Properties are much slower than functions](http://jsperf.com/property-overhead) [![Mozilla Bug Report](https://bugzilla.mozilla.org/favicon.ico)](https://bugzilla.mozilla.org/show_bug.cgi?id=782913)
 * [Variable access performance (global vs local vs object member)](http://jsperf.com/variable-access-performance)
-* [Faster integer arithmetic with type hints](http://jsperf.com/emscripten-sum)
+* [Faster integer arithmetic with type hints](http://jsperf.com/emscripten-sum/5)
 
 ## Performance minutiae for individual JS runtimes
 
