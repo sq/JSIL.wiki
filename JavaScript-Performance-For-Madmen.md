@@ -20,6 +20,7 @@ JavaScript performance is terrifying and unpredictable. If you want things to ru
 ### Most JS runtimes
 
 * Wrapping integer arithmetic expressions in <tt>( ) | 0</tt> allows the runtime to be sure that you're doing integer arithmetic instead of floating-point arithmetic. This allows it to avoid checking for overflow and produce faster code in many cases.
+* See http://people.mozilla.com/~dmandelin/KnowYourEngines_Velocity2011.pdf for performance guidance for various JS engines (note: somewhat outdated)
 
 ### SpiderMonkey/TraceMonkey/IonMonkey/JaegerMonkey (Mozilla Firefox)
 
