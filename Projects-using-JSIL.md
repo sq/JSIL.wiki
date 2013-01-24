@@ -1,4 +1,5 @@
 * [Escape Goat](http://www.playescapegoat.com/)
+* [Soulcaster](http://www.newgrounds.com/portal/view/606067)
 * [Reckless Abandon](http://www.claviscryptica.com/games/RecklessAbandon/Game/)
-* [Vote Buster](http://www.gfcf14greendream.com/votebuster.html)
 * [Guardian Angel Devil](http://bitgriffin.com/LudumDare/GuardianAngelDevil/)
+* [Vote Buster](http://www.gfcf14greendream.com/votebuster.html)
