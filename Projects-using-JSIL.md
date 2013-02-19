@@ -3,3 +3,4 @@
 * [Reckless Abandon](http://www.claviscryptica.com/games/RecklessAbandon/Game/)
 * [Guardian Angel Devil](http://bitgriffin.com/LudumDare/GuardianAngelDevil/)
 * [Vote Buster](http://www.gfcf14greendream.com/votebuster.html)
+* [Fusee](http://www.fusee3d.org/)
