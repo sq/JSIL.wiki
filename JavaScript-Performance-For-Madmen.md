@@ -24,6 +24,7 @@ JavaScript performance is terrifying and unpredictable. If you want things to ru
 
 ### SpiderMonkey/TraceMonkey/IonMonkey/JaegerMonkey (Mozilla Firefox)
 
+* Functions fall into two categories, roughly described as 'singleton' and 'non-singleton'. A function in the 'singleton' category is eligible for a much larger set of optimizations and if your functions are non-singletons they will typically perform much worse. Many rules govern whether a function can be a singleton, but one good rule of thumb is that a function must be a function statement (not an expression passed as an argument) and that if the function is defined inside another function, it must be an IIFE (immediately invoked function expression) and not a function being passed as an argument or stored in a variable.
 * Functions containing <tt>try { } finally { }</tt> are run by the interpreter (and never optimized).
 * Any array instance that isn't initialized sequentially, or has non-indexed properties, gets deoptimized to a regular old Object (hash table). This includes adding a named property to an array after initializing it normally.
 
