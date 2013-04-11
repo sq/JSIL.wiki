@@ -14,7 +14,7 @@ JavaScript performance is terrifying and unpredictable. If you want things to ru
 * [Properties are much slower than functions](http://jsperf.com/property-overhead) [![Mozilla Bug Report](https://bugzilla.mozilla.org/favicon.ico)](https://bugzilla.mozilla.org/show_bug.cgi?id=782913)
 * [Variable access performance (global vs local vs object member)](http://jsperf.com/variable-access-performance)
 * [Faster integer arithmetic with type hints](http://jsperf.com/emscripten-sum/5)
-* [Constructing a string from a stream of codepoints](http://jsperf.com/function-apply-array-performance/2)
+* [Constructing a string from a stream of codepoints](http://jsperf.com/function-apply-array-performance/2) [![Mozilla Bug Report](https://bugzilla.mozilla.org/favicon.ico)](https://bugzilla.mozilla.org/show_bug.cgi?id=860574)
 
 ## Performance minutiae
 
