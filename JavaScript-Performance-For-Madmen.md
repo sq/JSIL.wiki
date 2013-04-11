@@ -25,6 +25,8 @@ JavaScript performance is terrifying and unpredictable. If you want things to ru
 
 ### SpiderMonkey/TraceMonkey/IonMonkey/JaegerMonkey (Mozilla Firefox)
 
+* Functions created using <tt>new Function</tt> are treated as 'non compile-and-go', which disables certain optimizations that would normally apply if they had been declared in a script file loaded normally.
+* Code loaded using <tt>eval</tt> suffers various performance penalties compared to code loaded via a script file or evaluated using <tt>new Function</tt>.
 * Functions fall into two categories, roughly described as 'singleton' and 'non-singleton'. A function in the 'singleton' category is eligible for a much larger set of optimizations and if your functions are non-singletons they will typically perform much worse. Many rules govern whether a function can be a singleton, but one good rule of thumb is that a function must be a function statement (not an expression passed as an argument) and that if the function is defined inside another function, the outer function must be an IIFE (immediately invoked function expression) and not a function being passed as an argument or stored in a variable. Setting <tt>INFERFLAGS=result</tt> in a recent build of the spidermonkey JS shell can give you insight into this (singleton functions are wrapped in <tt>&lt; &gt;</tt> while non-singletons are wrapped in <tt>[ ]</tt>)
 * Functions containing <tt>try { } finally { }</tt> are run by the interpreter (and never optimized).
 * Any array instance that isn't initialized sequentially, or has non-indexed properties, gets deoptimized to a regular old Object (hash table). This includes adding a named property to an array after initializing it normally.
