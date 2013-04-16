@@ -4,7 +4,7 @@ JavaScript performance is terrifying and unpredictable. If you want things to ru
 * [Performance hit for initializing properties in different orders in your constructor (Hidden Classes)](http://jsperf.com/hidden-classes/5)
 * [Deeply nested prototype chains](http://jsperf.com/deeply-nested-prototypes)
 * [String concatenation versus array.join](http://jsperf.com/append-string-vs-join-array/6)
-* [Truncating numbers](http://jsperf.com/flooring-a-number) (ed:Oscar Campbell: I looked at this benchmark  (haven't checked the others), and the test is formulated as _if (expr) throw "Error";_ - the test-part will most likely consume a great deal of the time. I'd suggest unrolling the test 10X and making ONE assert. This test is not reliable)
+* [Truncating numbers](http://jsperf.com/flooring-a-number)
 * [Object.create vs new](http://jsperf.com/new-vs-object-create/6) [![Mozilla Bug Report](https://bugzilla.mozilla.org/favicon.ico)](https://bugzilla.mozilla.org/show_bug.cgi?id=782906)
 * [Closures versus globals (and const)](http://jsperf.com/const-vs-var-in-closures) [![Mozilla Bug Report](https://bugzilla.mozilla.org/favicon.ico)](https://bugzilla.mozilla.org/show_bug.cgi?id=610296)
 * [Deeply nested property fetches](http://jsperf.com/deeply-nested-property-fetches/3) [![Mozilla Bug Report](https://bugzilla.mozilla.org/favicon.ico)](https://bugzilla.mozilla.org/show_bug.cgi?id=772329)
