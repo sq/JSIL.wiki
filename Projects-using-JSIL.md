@@ -5,3 +5,6 @@
 * [Vote Buster](http://www.gfcf14greendream.com/votebuster.html)
 * [Fusee](http://www.fusee3d.org/)
 * [Tiny Card World](http://v.dani31.at/LD23/)
+* [A Game of Numbers](http://joedev.net/JSIL/Numbers/)
+* [Crystal of Shadows](http://bitgriffin.com/LudumDare/CrystalOfShadows/)
+* [Escape From Minimalism](http://v.dani31.at/LD26/EscapeFromMinimalism/)
