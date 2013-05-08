@@ -3,7 +3,7 @@ This page provides a general overview of using JSILc.
 * For information on how to configure JSILc, see [[Configuration Files]] and [[jsilConfig]].
 * For information on the XNA Content Project support, see [[XNA Profiles]].
 * See [[Projects Using JSIL]] for more examples of working JSIL-based app and game ports.
-* Not a C# developer, or looking for tips on hand-tuning JavaScript performance? See [[JavaScript Performance For Madmen]]
+* Not a .NET developer, or looking for tips on hand-tuning JavaScript performance? See [[JavaScript Performance For Madmen]]
 
 ## Obtaining Source Code
 The first step in running JSIL is to obtain the source code.
