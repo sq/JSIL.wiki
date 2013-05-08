@@ -8,3 +8,5 @@
 * [A Game of Numbers](http://joedev.net/JSIL/Numbers/)
 * [Crystal of Shadows](http://bitgriffin.com/LudumDare/CrystalOfShadows/)
 * [Escape From Minimalism](http://v.dani31.at/LD26/EscapeFromMinimalism/)
+* [Conversion](http://www.eidolonworld.com/ld48/ld26/)
+* [Stu's Spud Farm](http://daydalus.net/GameDev/JSIL/SpudFarm/Game.html)
