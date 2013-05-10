@@ -12,3 +12,5 @@
 * [Escape From Minimalism](http://v.dani31.at/LD26/EscapeFromMinimalism/)
 * [Conversion](http://www.eidolonworld.com/ld48/ld26/)
 * [Stu's Spud Farm](http://daydalus.net/GameDev/JSIL/SpudFarm/Game.html)
+* [ClickStory](http://www.ludumdare.com/compo/ludum-dare-26/?action=preview&uid=21220)
+* [Only One Shot](http://www.ludumdare.com/compo/ludum-dare-26/?action=preview&uid=21201)
