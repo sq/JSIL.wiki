@@ -23,10 +23,8 @@ JavaScript performance is terrifying and unpredictable. If you want things to ru
 * Wrapping integer arithmetic expressions in <tt>( ) | 0</tt> allows the runtime to be sure that you're doing integer arithmetic instead of floating-point arithmetic. This allows it to avoid checking for overflow and produce faster code in many cases.
 * See http://people.mozilla.com/~dmandelin/KnowYourEngines_Velocity2011.pdf for performance guidance for various JS engines (note: somewhat outdated)
 
-### SpiderMonkey/TraceMonkey/IonMonkey/JaegerMonkey (Mozilla Firefox)
+### SpiderMonkey/IonMonkey (Mozilla Firefox)
 
-* [Inlining will not occur if the number of arguments](http://dxr.mozilla.org/mozilla-central/js/src/jsanalyze.h#l885) passed to a function does not precisely match the number of formal arguments in the argument list of the function expression. In addition to this, passing less arguments to a function than are in the argument list causes a performance hit due to the unspecified arguments having to be filled in with 'undefined'.
-* Functions created using <tt>new Function</tt> are treated as 'non compile-and-go', which disables certain optimizations that would normally apply if they had been declared in a script file loaded normally.
 * Code loaded using <tt>eval</tt> suffers various performance penalties compared to code loaded via a script file or evaluated using <tt>new Function</tt>.
 * Functions fall into two categories, roughly described as 'singleton' and 'non-singleton'. A function in the 'singleton' category is eligible for a much larger set of optimizations and if your functions are non-singletons they will typically perform much worse. Many rules govern whether a function can be a singleton, but one good rule of thumb is that a function must be a function statement (not an expression passed as an argument) and that if the function is defined inside another function, the outer function must be an IIFE (immediately invoked function expression) and not a function being passed as an argument or stored in a variable. Setting <tt>INFERFLAGS=result</tt> in a recent build of the spidermonkey JS shell can give you insight into this (singleton functions are wrapped in <tt>&lt; &gt;</tt> while non-singletons are wrapped in <tt>[ ]</tt>)
 * Functions containing <tt>try { } finally { }</tt> are run by the interpreter (and never optimized).
