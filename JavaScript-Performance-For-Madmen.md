@@ -29,13 +29,7 @@ JavaScript performance is terrifying and unpredictable. If you want things to ru
 * Functions fall into two categories, roughly described as 'singleton' and 'non-singleton'. A function in the 'singleton' category is eligible for a much larger set of optimizations and if your functions are non-singletons they will typically perform much worse. Many rules govern whether a function can be a singleton, but one good rule of thumb is that a function must be a function statement (not an expression passed as an argument) and that if the function is defined inside another function, the outer function must be an IIFE (immediately invoked function expression) and not a function being passed as an argument or stored in a variable. Setting <tt>INFERFLAGS=result</tt> in a recent build of the spidermonkey JS shell can give you insight into this (singleton functions are wrapped in <tt>&lt; &gt;</tt> while non-singletons are wrapped in <tt>[ ]</tt>)
 * Functions containing <tt>try { } finally { }</tt> are run by the interpreter (and never optimized).
 * Any array instance that isn't initialized sequentially, or has non-indexed properties, gets deoptimized to a regular old Object (hash table). This includes adding a named property to an array after initializing it normally.
-
-Advice based on the [Type Inference paper](http://rfrn.org/~shu/drafts/ti.pdf), may no longer be accurate:
-
-Local variables fall into three categories with decreasing performance characteristics:
-* The best kind of local variable is always the same type (all objects count as one type). Unfortunately, this includes the initial value, so <tt>var x; x = null;</tt> is slower than <tt>var x = null</tt>. If possible, strive to ensure that all variables used for numeric computation are of this type. Note that in many cases the optimizer will be able to convert the first slow example statement into the faster one - but in more complex functions it may not be able to do so.
-* The second best kind is, well, to quote the paper: " either strings or objects (but not both), and also at most one of the undefined, null, or a boolean value. "
-* The rest fall into the worst category and are even more expensive than the first two.
+* Local variables should only be assigned values of the same type (all objects count as one type). This is especially important for numeric computation. In many cases the optimizer will be able to optimize code that assigns different types to the same variable - but in more complex functions it may not be able to do so.
 
 ### V8 (Google Chrome)
 
