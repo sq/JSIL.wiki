@@ -11,7 +11,7 @@ Since you're on github already, it is assumed that you have a basic understandin
 
 First let's clone the JSIL repo:
 
-    git clone https://github.com/kevingadd/JSIL.git
+    git clone https://github.com/sq/JSIL.git
 Now, let's grab all the submodules:
 
     cd JSIL
@@ -112,7 +112,7 @@ If you can't update/grab the submodules follow these steps:
 
 1) Delete the top folder named JSIL
 
-2) Run git clone git://github.com/kevingadd/JSIL.git
+2) Run git clone git://github.com/sq/JSIL.git
 
 3) Run cd JSIL
 
