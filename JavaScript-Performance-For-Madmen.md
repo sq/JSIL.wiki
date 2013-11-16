@@ -30,6 +30,7 @@ JavaScript performance is terrifying and unpredictable. If you want things to ru
 * Functions containing <tt>try { } finally { }</tt> are run by the interpreter (and never optimized).
 * Any array instance that isn't initialized sequentially, or has non-indexed properties, gets deoptimized to a regular old Object (hash table). This includes adding a named property to an array after initializing it normally.
 * Local variables should only be assigned values of the same type (all objects count as one type). This is especially important for numeric computation. In many cases the optimizer will be able to optimize code that assigns different types to the same variable - but in more complex functions it may not be able to do so.
+* Functions containing a 'throw' statement cannot be inlined. See http://dxr.mozilla.org/mozilla-central/source/js/src/jit/IonBuilder.cpp#3516
 
 ### V8 (Google Chrome)
 
