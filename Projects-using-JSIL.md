@@ -15,3 +15,4 @@
 * [ClickStory](http://www.ludumdare.com/compo/ludum-dare-26/?action=preview&uid=21220)
 * [Only One Shot](http://www.ludumdare.com/compo/ludum-dare-26/?action=preview&uid=21201)
 * [Broken Magic Jumper](http://nickdarnell.github.io/BrokenMagicJumper/Game/)
+* [Candy Chasm Saga](http://discordgames.com/Games/CandyJam/index.html)
