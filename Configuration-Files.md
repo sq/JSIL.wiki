@@ -155,6 +155,21 @@ The assembly settings are stored as a nested JSON dictionary, with the following
     <td>Specifies one or more <b>regular expressions</b> to apply to the filename and/or assembly name of all assemblies translated. If a match is found, code will not be generated for that assembly's methods; only type information and external method signatures will be produced.</td>
   </tr>
 
+  <tr>
+    <td><tt>Redirects</tt></td>
+    <td>Dictionary</td>
+    <td><tt>{}</tt></td>
+    <td>Specifies one or more <b>regular expressions</b> to apply to the filename and/or assembly name of assembly references contained within translated assemblies. If a match is found, the assembly reference is redirected to point at the value associated with that dictionary key.
+
+For example:
+<pre>"Redirects": {
+  "mscorlib" : "mscorlib, Version=4.0.0.0" 
+}</pre>
+This particular configuration dictionary redirects all assembly references matching the regex 'mscorlib' (probably too general, actually!) to specifically load version 4.0 of mscorlib. You could use this to replace v2/v3 mscorlib references in an older .NET application.
+This feature can also be used to redirect an assembly reference to an entirely different assembly; for example, redirect Microsoft's mscorlib to a copy of Mono's mscorlib. Whether or not this will actually work correctly is a great question...
+</td>
+  </tr>
+
 </table>
 
 ## Code Generator Settings
