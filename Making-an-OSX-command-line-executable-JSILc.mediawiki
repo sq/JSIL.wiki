@@ -34,3 +34,5 @@ This is my bash script to build the JSILc.app
 I moved the resulting JSILc.app to my /Applications directory and then used this command to create a convenient execution link in /usr/local/bin
 
  sudo ln -s /Applications/JSILc.app/Contents/MacOS/JSILc /usr/local/bin/jsilc
+
+Note: I'm now having some trouble with the link. runs fine if run explicitly from /Applications/JSILc.app/Contents/MacOS/JSILc.  Looking into why the link is causing trouble...
