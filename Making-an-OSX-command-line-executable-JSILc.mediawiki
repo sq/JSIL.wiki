@@ -35,3 +35,5 @@ I moved the resulting JSILc.app to my /Applications directory and then added thi
 
  #!/bin/bash
  /Applications/JSILc.app/Contents/MacOS/JSILc "$*"
+
+NOTE; turns out there are a few more things that have to be twiddled to make this totally work.  I will update and remove this line when I have it all working...
