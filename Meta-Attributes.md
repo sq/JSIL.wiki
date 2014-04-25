@@ -42,9 +42,9 @@ Replaces references to the attributed type or member with a JavaScript Expressio
   </tr>
   <tr>
     <td><tt>assemblyof(executing)</tt></td>
-    <td><tt>Assembly.GetExecutingAssembly</tt> and company can't be trivially implemented in JS, since they rely on stack-walking and method handles and stuff. This expression is replaced with the assembly that defined the executing code (i.e. the code CALLING the function that was replaced by this expression). Thus, you can use this to implement <tt>GetExecutingAssembly</tt> yourself, and make all your grandest dreams come true*.
+    <td><tt>Assembly.GetExecutingAssembly</tt> and company can't be trivially implemented in JS, since they rely on stack-walking and method handles and stuff. This expression is replaced with the assembly that defined the executing code (i.e. the code CALLING the function that was replaced by this expression). Thus, you can use this to implement <tt>GetExecutingAssembly</tt> yourself, and make all your grandest dreams come true*.<br><br>
 
-<i><small>* Not really</small></i></td>
+<i style="font-size: 0.7em">* Not really</i></td>
   </tr>
 </table>
 
