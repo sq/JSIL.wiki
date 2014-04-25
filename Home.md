@@ -2,6 +2,7 @@ This page provides a general overview of using JSILc.
 
 * For information on how to configure JSILc, see [[Configuration Files]] and [[jsilConfig]].
 * For information on the XNA Content Project support, see [[XNA Profiles]].
+* See [[Meta Attributes]] for information on how to customize the code JSILc generates for you.
 * See [[Projects Using JSIL]] for more examples of working JSIL-based app and game ports.
 * Not a .NET developer, or looking for tips on hand-tuning JavaScript performance? See [[JavaScript Performance For Madmen]]
 
