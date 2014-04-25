@@ -52,12 +52,28 @@ This tags the attributed method as an 'extra' static constructor that JSIL will 
 
 Replaces invocations of this constructor with invocations of a static method. (You provide the name of the method.)
 
-## JSReplaceConstructor
-
-Apply this to an individual constructor on a proxy to ensure that the constructor replaces that of the proxied type. (You have to do this because the .NET type system prevents us from automatically figuring out which constructors to replace).
-
 # Property Attributes
 
 ## JSAlwaysAccessAsProperty
 
 In many cases JSILc will attempt to invoke property accessors directly (<tt>instance.get_X()</tt>); this suppresses that optimization so that <tt>instance.X</tt> is always generated.
+
+# Packed Arrays
+
+## JSPackedArray
+
+Tag a field containing an array with this, and the compiler will try to create dense Typed Array storage for it in JS. This eliminates the heap instance for each element, reduces memory usage for the array, and lets you use the array in unsafe code (pinning, etc).
+
+The downside is that this makes everything a total nightmare, because you're messing with type information. :) The following attributes let you control the type information for methods so that they can handle packed arrays correctly.
+
+## JSPackedArrayReturnValue
+
+Tag a method with this to indicate that the array it returns is a packed array.
+
+## JSPackedArrayArguments
+
+Tag a method with this to indicate that the named arguments are always packed arrays.
+
+## JSAllowPackedArrayArguments
+
+Tag a method with this to indicate that the named arguments may be packed arrays but are not required to be.
