@@ -20,6 +20,14 @@ Replaces references to the attributed type or member with a JavaScript Expressio
     <td><i>argumentName</i></td>
     <td>Inserts the value of the named argument.</td>
   </tr>
+  <tr>
+    <td>typeof(<i>argumentName</i>)</td>
+    <td>Inserts the type of the named argument. Note that this is using compile-time information.</td>
+  </tr>
+  <tr>
+    <td>etypeof(<i>argumentName</i>)</td>
+    <td>Inserts the element type of the named argument. Note that this is using compile-time information. For an array <tt>T[]</tt>, the element type will be <tt>T</tt>.</td>
+  </tr>
 </table>
 
 ## JSExternal
