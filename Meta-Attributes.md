@@ -21,7 +21,7 @@ Replaces references to the attributed type or member with a JavaScript Expressio
     <td>Inserts the value of the named argument.</td>
   </tr>
   <tr>
-    <td><tt>typeof(<i>argumentName</i></tt>)</td>
+    <td><tt>typeof(<i>argumentName</i>)</tt></td>
     <td>Inserts the type of the named argument. Note that this is using compile-time information.</td>
   </tr>
   <tr>
