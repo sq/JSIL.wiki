@@ -28,6 +28,18 @@ Replaces references to the attributed type or member with a JavaScript Expressio
     <td>etypeof(<i>argumentName</i>)</td>
     <td>Inserts the element type of the named argument. Note that this is using compile-time information. For an array <tt>T[]</tt>, the element type will be <tt>T</tt>.</td>
   </tr>
+  <tr>
+    <td>this</td>
+    <td>Inserts the this-reference for the method being called.</td>
+  </tr>
+  <tr>
+    <td>typeof(this)</td>
+    <td>Inserts the type of the this-reference for the method being called (compile-time information). For static methods, this is the type that declared the method.</td>
+  </tr>
+  <tr>
+    <td>etypeof(this)</td>
+    <td>See <i>etypeof(argumentName)</i> and <i>typeof(this)</i> above; I'm lazy.</td>
+  </tr>
 </table>
 
 ## JSExternal
