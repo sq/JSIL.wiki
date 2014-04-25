@@ -17,28 +17,34 @@ Replaces references to the attributed type or member with a JavaScript Expressio
 <table>
   <tr><th>Token</th><th>Description</th></tr>
   <tr>
-    <td><i>argumentName</i></td>
+    <td><tt><i>argumentName</i></tt></td>
     <td>Inserts the value of the named argument.</td>
   </tr>
   <tr>
-    <td>typeof(<i>argumentName</i>)</td>
+    <td><tt>typeof(<i>argumentName</i></tt>)</td>
     <td>Inserts the type of the named argument. Note that this is using compile-time information.</td>
   </tr>
   <tr>
-    <td>etypeof(<i>argumentName</i>)</td>
+    <td><tt>etypeof(<i>argumentName</i>)</tt></td>
     <td>Inserts the element type of the named argument. Note that this is using compile-time information. For an array <tt>T[]</tt>, the element type will be <tt>T</tt>.</td>
   </tr>
   <tr>
-    <td>this</td>
+    <td><tt>this</tt></td>
     <td>Inserts the this-reference for the method being called.</td>
   </tr>
   <tr>
-    <td>typeof(this)</td>
+    <td><tt>typeof(this)</tt></td>
     <td>Inserts the type of the this-reference for the method being called (compile-time information). For static methods, this is the type that declared the method.</td>
   </tr>
   <tr>
-    <td>etypeof(this)</td>
-    <td>See <i>etypeof(argumentName)</i> and <i>typeof(this)</i> above; I'm lazy.</td>
+    <td><tt>etypeof(this)</tt></td>
+    <td>See <tt><i>etypeof(argumentName)</i></tt> and <tt><i>typeof(this)</i></tt> above; I'm lazy.</td>
+  </tr>
+  <tr>
+    <td><tt>assemblyof(executing)</tt></td>
+    <td><tt>Assembly.GetExecutingAssembly</tt> and company can't be trivially implemented in JS, since they rely on stack-walking and method handles and stuff. This expression is replaced with the assembly that defined the executing code (i.e. the code CALLING the function that was replaced by this expression). Thus, you can use this to implement <tt>GetExecutingAssembly</tt> yourself, and make all your grandest dreams come true*.
+
+<i><small>* Not really</small></i></td>
   </tr>
 </table>
 
