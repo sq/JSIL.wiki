@@ -12,9 +12,15 @@ Renames the type or member at runtime. This allows you to work around members ha
 
 ## JSReplacement
 
-Replaces references to the attributed type or member with a JavaScript Expression. Replacement expressions support special variable tokens:
+Replaces references to the attributed type or member with a JavaScript Expression. Replacement expressions support special variable tokens. Variable tokens are prefixed with <tt>$</tt> to mark them as a string to be replaced. If you want to insert an actual <tt>$</tt>, write <tt>$$</tt>.
 
-lorem ipsum dolor amet
+<table>
+  <tr><th>Token</th><th>Description</th></tr>
+  <tr>
+    <td><i>argumentName</i></td>
+    <td>Inserts the value of the named argument.</td>
+  </tr>
+</table>
 
 ## JSExternal
 
