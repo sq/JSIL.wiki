@@ -1,5 +1,9 @@
 The assembly <tt>JSIL.Meta</tt> contains various attributes you can use to control the behavior of JSILc when it translates your managed code to JavaScript. These attributes can either be applied directly, or applied indirectly using Proxies.
 
+[[Proxy Attributes]] lists attributes specific to authoring proxies. Those ones can only be used when writing a proxy.
+
+[[Static Analysis Attributes]] lists attributes specific to optimization. You can use those to control the static analyzer and resulting optimizations JSILc applies to your code.
+
 # Universal Attributes
 
 ## JSIgnore
