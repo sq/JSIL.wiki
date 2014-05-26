@@ -88,9 +88,9 @@ The first step is to get a reference to your application's main assembly, like s
       function runMain () {
         var asm = JSIL.GetAssembly("MyAssemblyName"); // You can use a fully qualified assembly name here if you have it
 
-Next, invoke your main function inside that assembly:
+Next, invoke the entry point of that assembly, and pass it your arguments:
 
-        asm.MyNameSpace.MyProgram.Main([]);
+        JSIL.InvokeEntryPoint(asm, []);
 
 For applications with a synchronous main loop (windows forms and XNA both use one, for example), you may instead wish to create an instance of your application class and start it manually, because it is impossible to have a synchronous main loop in HTML5 - the call to 'Main' will return instantly and might dispose your application class, causing problems. That looks like this:
 
