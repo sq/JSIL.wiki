@@ -22,6 +22,58 @@ JavaScript performance is terrifying and unpredictable. If you want things to ru
 
 * Wrapping integer arithmetic expressions in <tt>( ) | 0</tt> allows the runtime to be sure that you're doing integer arithmetic instead of floating-point arithmetic. This allows it to avoid checking for overflow and produce faster code in many cases.
 * See http://people.mozilla.com/~dmandelin/KnowYourEngines_Velocity2011.pdf for performance guidance for various JS engines (note: somewhat outdated)
+* In practice, while ```arguments[x]``` with integral indices is fast these days, using named arguments is still faster. In some cases it is even faster to have more named arguments than you actually intend to accept, and then use arguments.length to determine how many of those named arguments to use, i.e.:
+```javascript
+function variadic(arg0, arg1) {
+  var argc = arguments.length | 0;
+  if (argc === 1)
+    alert("one argument " + arg0);
+  else if (argc === 2)
+    alert("two arguments " + arg0 + ", " + arg1);
+}
+```
+This is likely to change in the future; when last tested in V8 and SpiderMonkey this was slightly faster because the explicit list of named arguments makes it easier for the VM to allocate sufficient space for them.
+
+* Various seemingly-identical ways of calling functions have differing performance characteristics. For example, the following two code blocks seem behaviorally identical:
+```javascript
+function dispatch (x, methodName, arg) {
+  return x[methodName](arg);
+}
+
+dispatch(window, "alert", "hello");
+```
+
+```javascript
+var lookupTable = {
+  "alert": 1
+};
+
+function dispatch (x, methodName, arg) {
+  var index = lookupTable[methodName] | 0;
+  switch (index) {
+    case 1:
+      return x["alert"](arg);
+    default:
+      return x[methodName](arg);
+  }
+}
+
+dispatch(window, "alert", "hello");
+```
+
+Despite their behavioral similarity, the second function is (in modern runtimes at the time of this test) faster. Why? The second function has a rough form of an inline cache, where a cheap test is done to determine whether a static dispatch can occur. The function call to ```x["alert"]``` is syntactically equivalent to ```x[methodName]``` but semantically, the first one is a statically known invocation of a property named "alert", and the latter has to look up the property name at runtime. In practice, this allows a JIT to optimize the call to alert. For cases where the method you're calling is in the lookup table, fetching the named property from the lookup table and performing that invocation is faster.
+
+In a future JS runtime, the costs involved here may change up, and the manual inline cache might end up slower, or it might get even faster relative to the naive code.
+
+* Calling a single function but passing different types as arguments consistently deoptimizes that function in most runtimes. For example, if you have this function:
+```javascript
+function addValues (x, y) {
+  return x + y;
+}
+```
+Calling it on integers or on floats will be fast, but if you call it on *both* integers and floats, or a mix of the two, or even throw a string in there, your performance is going to go into the toilet. Sometimes inlining will mitigate this - the function getting inlined means the type information doesn't get messed up quite so bad - but it's still a fundamental problem.
+The reason this sucks is that VMs have to make guesses about what types your arguments and variables are, so intentionally passing different types to a function means that the VM now has to check types on every function call. If it always gets the same types, it's possible for the VM to cheat and perform checks less often, or even skip the checks entirely in cases where it is safe.
+A trivial workaround for this is to make a copy of the function for each known argument type - an adder for floats, an adder for integers, etc.
 
 ### SpiderMonkey/IonMonkey (Mozilla Firefox)
 
@@ -44,6 +96,7 @@ JavaScript performance is terrifying and unpredictable. If you want things to ru
 * Functions that are too long (including comments and newlines/whitespace) are not inlined and may not be optimized.
 * Long-lived closures can hold onto variables from outer scopes that they never use, keeping them alive as garbage. To address this, set any outer scope variables you don't intend to use in the closure to <tt>null</tt> or <tt>undefined</tt>.
 * Calling functions with different hidden classes from a single call site will deoptimize the call site. Setting/removing properties on a function instance (like <tt>debugName</tt>, <tt>displayName</tt>, or <tt>toString</tt>) will cause its hidden class to diverge from built-in functions. Some built-in functions like the result of <tt>.bind()</tt> also have different classes from normal functions. Strict mode functions have different hidden classes from non-strict functions. See [this example](http://jsperf.com/function-hidden-classes).
+* V8 hidden classes maintain the name & order of properties contained by the object, but not the actual types of the properties. One exception to this is that they also maintain the *exact value* of properties that are functions. This means that 2 objects with the same exact property list can have separate hidden classes if one of their properties has a different function (polymorphic inheritance, for example)
 
 ### Chakra (Internet Explorer 9+)
 
