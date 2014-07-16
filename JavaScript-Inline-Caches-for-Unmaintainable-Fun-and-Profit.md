@@ -2,13 +2,15 @@
 
 This is an overview of an optimization technique I've been using in JSIL for a while, where you create and update polymorphic inline caches in your JavaScript code at runtime so that it can stay fast while adapting to unexpected changes.
 
+This post is still a draft, so please share your thoughts and comments with me on twitter at [@antumbral](http://twitter.com/antumbral) or via email (kg at luminance dot org).
+
 Already familiar with what an inline cache is, but not familiar with C# and you want to know why I'm using them?  
-**Skip to [Why are you using an inline cache in JavaScript?](#why-are-you-using-an-inline-cache-in-javascript)**.
+**Skip to [Why are you using an inline cache in JavaScript?](#why-are-you-using-an-inline-cache-in-javascript)**
 
 Want the benchmark timings and an explanation of how my JavaScript inline caches work?  
-**Skip to [Just how slow is your code without inline caches?](#just-how-slow-is-your-code-without-inline-caches)**.
+**Skip to [Just how slow is your code without inline caches?](#just-how-slow-is-your-code-without-inline-caches)**
 
-Just want to read some source code? **[I get it.](#okay-lets-see-some-source-code)**
+Just want to read some source code? **[Okay, let's see some source code.](#okay-lets-see-some-source-code)**
 
 ## What's an inline cache?
 
