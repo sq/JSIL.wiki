@@ -1,5 +1,11 @@
 # (draft)
 
+Already familiar with what an inline cache is, but not familiar with C# and you want to know why I'm using them?  
+**Skip to [Why are you using an inline cache in JavaScript?](#why-are-you-using-an-inline-cache-in-javascript)**.
+
+Just want to get to the timings and an explanation of how my JavaScript inline caches work?  
+**Skip to [Just how slow is your code without inline caches?](#just-how-slow-is-your-code-without-inline-caches)**.
+
 ## What's an inline cache?
 
 You may be familiar with the concept of an inline cache, or the term 'PIC' - polymorphic inline cache - used often in discussion of JIT compilers, like the ones used in the SpiderMonkey and V8 javascript runtimes.
