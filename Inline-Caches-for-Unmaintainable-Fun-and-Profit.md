@@ -175,43 +175,56 @@ Oh, right. So, once we give up and decide that some things have to happen at run
 One commonly used feature in C#, interfaces, turns out to require this kind of magic - albeit in a less common case. A simple C# interface and implementation would look like this:
 
 ```csharp
-public interface Printer<in T> {
-  void Print(T value);
+public interface ValueProvider<out T> {
+  T GetValue();
 }
 
-public class ConsolePrinter : Printer<object> {
-  public void Print (object value) {
-    Console.WriteLine(value);
+public class ObjectProvider : ValueProvider<object> {
+  public object GetValue () {
+    return "ObjectProvider.GetValue";
   }
 }
 ```
 Given that implementation, it's probably obvious that this works:
 ```csharp
-public void PrintFive (Printer<object> printer) {
-  object five = 5;
-  printer.Print(five);
-}
-
 public void Main () {
-  var printer = new ConsolePrinter();
-  PrintFive(printer);
+  ValueProvider<object> provider = new ObjectProvider();
+  object value = provider.GetValue();
+  Console.WriteLine(value); // Prints 'ObjectProvider.GetValue'
 }
 ```
 But what about this? Why does it work?
 ```csharp
-public void PrintFive (
-// *************************
-  Printer<int> printer
-// *************************
-) {
-  int five = 5;
-  printer.Print(five);
-}
-
 public void Main () {
-  var printer = new ConsolePrinter();
-  PrintFive(printer);
+  ValueProvider<string> provider = new ObjectProvider();
+  string value = provider.GetValue();
+  Console.WriteLine(value); // Prints 'ObjectProvider.GetValue'
 }
 ```
 
-The key feature at work here is called 'variance', or as the MSDN documentation refers to it specifically: [Covariance and Contravariance in Generics](http://msdn.microsoft.com/en-us/library/dd799517%28v=vs.110%29.aspx). When code has been authored with it in mind, the compiler allows you to substitute *more specific* or *less specific* types than the original definition required. In our example, because ```int``` is *more specific* than ```object```, and the interface described T as ```in T```, the compiler knows that it's safe to let us change types that way, and everything works.
+The key feature at work here is called 'variance', or as the MSDN documentation refers to it specifically: [Covariance and Contravariance in Generics](http://msdn.microsoft.com/en-us/library/dd799517%28v=vs.110%29.aspx). When code has been authored with it in mind, the compiler allows you to substitute *more specific* or *less specific* types than the original definition required. In our example, because ```string``` is *more specific* than ```object```, and the interface described T as ```out T```, the compiler knows that it's safe to let us change types that way, and everything works.
+
+```csharp
+public class StringProvider : ObjectProvider, ValueProvider<string> {
+  public string GetValue () {
+    return "StringProvider.GetValue";
+  }
+}
+```
+Hold on a second, what...
+```csharp
+public void Main () {
+  StringProvider provider = new StringProvider();  
+  ValueProvider<object> objectProvider = provider;
+  ValueProvider<string> stringProvider = provider;
+
+  Console.WriteLine(objectProvider.GetValue());
+  Console.WriteLine(stringProvider.GetValue());
+}
+```
+I'm not going to like what this prints, am I?
+```
+StringProvider.GetValue
+StringProvider.GetValue
+```
+Well then. Welcome to the wonderful world of generic interface variance: *where a type can implement the same interface multiple times*. The only way to implement this is to decide *at runtime* what method to call, and we have to decide by looking at all the valid candidates.
