@@ -229,3 +229,44 @@ StringProvider.GetValue
 StringProvider.GetValue
 ```
 Oh. Well then. Welcome to the wonderful world of generic interface variance: *where a type can implement the same interface multiple times*. The only way to implement this is to decide *at runtime* what method to call, and we have to decide by looking at all the valid candidates.
+
+Now we finally get to inline caches. We want to avoid doing this lookup every time we call a method, because it's incredibly slow!
+
+## Just how slow is your code without inline caches?
+
+Great question! Here are some measurements from terrible microbenchmarks, truncated for readability:
+
+[VariantGenericInterfaceMethodCalls.cs](https://github.com/sq/JSIL/blob/master/Tests/PerformanceTestCases/VariantGenericInterfaceMethodCalls.cs), a test of interacting with variant generic interfaces...
+```
+//// VariantGenericInterfaceMethodCalls.cs
+
+// C#
+Non-Variant Generic Interface, Non-Variant Call: 00141.00ms
+    Variant Generic Interface, Non-Variant Call: 00124.00ms
+
+// JavaScript, ICs disabled
+Non-Variant Generic Interface, Non-Variant Call: 00142.00ms
+    Variant Generic Interface, Non-Variant Call: 00267.00ms
+
+// JavaScript, ICs enabled
+Non-Variant Generic Interface, Non-Variant Call: 00140.00ms
+    Variant Generic Interface, Non-Variant Call: 00139.00ms
+```
+Doubling the execution time doesn't seem like the end of the world, but with an inline cache, they're about the same speed!
+
+[OverloadedMethodCalls.cs](https://github.com/sq/JSIL/blob/master/Tests/PerformanceTestCases/OverloadedMethodCalls.cs), a test of overloaded methods...
+```
+// C#
+Add: 00047.00ms
+Add Overloaded: 00047.00ms
+
+// JavaScript, ICs disabled
+Add: 00302.00ms
+Add Overloaded: 00766.00ms
+
+// JavaScript, ICs enabled
+Add: 00334.00ms
+Add Overloaded: 00319.00ms
+```
+Both tests are much slower than C# - sometimes JavaScript runtimes just won't cooperate - but with inline caches, again, we've killed the overhead from calling an overloaded method.
+
