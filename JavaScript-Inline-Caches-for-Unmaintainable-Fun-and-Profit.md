@@ -8,7 +8,7 @@ Already familiar with what an inline cache is, but not familiar with C# and you 
 Just want to get to the benchmark timings and an explanation of how my JavaScript inline caches work?  
 **Skip to [Just how slow is your code without inline caches?](#just-how-slow-is-your-code-without-inline-caches)**.
 
-Want to look at source code? [I get it.](#okay-lets-see-some-source-code)
+Just want to read some source code? **[I get it.](#okay-lets-see-some-source-code)**
 
 ## What's an inline cache?
 
