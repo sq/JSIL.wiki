@@ -1,8 +1,10 @@
-(draft)
+# (draft)
 
 ## What's an inline cache? Why?
 
 You may be familiar with the concept of an inline cache, or the term 'PIC' - polymorphic inline cache - used often in discussion of JIT compilers, like the ones used in the SpiderMonkey and V8 javascript runtimes.
+
+If you already know what an inline cache is, skip down to the next section!
 
 To summarize for the novice, a polymorphic inline cache takes an operation that typically requires a bunch of important checks and generates specialized code for specific, known scenarios, where the specialized code doesn't contain those checks. Conceptually, this can apply to much simpler scenarios!
 
