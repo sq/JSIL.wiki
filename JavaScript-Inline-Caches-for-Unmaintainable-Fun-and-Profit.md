@@ -212,6 +212,8 @@ public static class Program {
   }
 }
 ```
+[Run the above in your browser](http://jsil.org/try/#86c849601b0cac3eae8e)
+
 But what about this? Why does it work?
 ```csharp
 public static class Program {
@@ -225,6 +227,7 @@ public static class Program {
   }
 }
 ```
+[Run the above in your browser](http://jsil.org/try/#a0f089a8d5f71df1bacb)
 
 The key feature at work here is called 'variance', or as the MSDN documentation refers to it specifically: [Covariance and Contravariance in Generics](http://msdn.microsoft.com/en-us/library/dd799517%28v=vs.110%29.aspx). When code has been authored with it in mind, the compiler allows you to substitute *more specific* or *less specific* types than the original definition required. In our example, because ```string``` is *more specific* than ```object```, and the interface described T as ```out T```, the compiler knows that it's safe to let us change types that way, and everything works.
 
@@ -254,11 +257,14 @@ public static class Program {
   }
 }
 ```
+[Run the above in your browser](http://jsil.org/try/#cf47a7a96fe85e9e44da)
+
 This's going to print ```object``` and ```string```, right? It seems like that's the only logical thing that could
 ```
 string
 string
 ```
+
 Oh. Well then. Welcome to the wonderful world of generic interface variance: *where a type can implement the same interface multiple times*. The only way to implement this is to decide *at runtime* what method to call, and we have to decide by looking at all the valid candidates.
 
 Now we finally get to inline caches. We want to avoid doing this lookup every time we call a method, because it's incredibly slow!
