@@ -159,3 +159,15 @@ function Test () {
   var b = int_Divide_int_int(5, 2);
 }
 ```
+
+Not great to deal with, but it works. Things get trickier when your language is statically typed, but allows you to manipulate types and methods at runtime. C# provides the concept of a 'generic type', where you define an abstract 'generic' form of a type, that has multiple placeholders for real types, and then you create a real type by combining the generic type with some real types. So, for example, the 'generic type' ```List<T>``` combined with the type argument ```int``` produces the real type ```List<int>```, which is a list containing a bunch of ints. This is all done statically, so there aren't any type checks at runtime and arrays will be nice and efficient. Great!
+
+Except C# has reflection. Reflection lets you examine types, methods & values, and manipulate them at runtime. In .NET, you can even create a *new* 'real' generic type at runtime, then create an instance of it! When you do this, .NET's JIT compiler helpfully obliges your request by *compiling brand new code for that new type* so you can use it.
+
+Suddenly the idea of generating a bunch of JavaScript functions with carefully mangled names isn't quite sufficient anymore. And it turns out that there are other scenarios like this where it's not easy to write code that handles everything correctly up front.
+
+So, where was I?
+
+## Inline caches. Why inline caches?
+
+Oh, right. So, once we give up and decide that some things have to happen at runtime - as it turns out they happen at runtime even in our nice static language, C# - we have to figure out how to make all this work. Where before you would have had the compiler do all the hard work, now we have to do a bunch of this type system magic in JavaScript, at runtime, and try to do it efficiently.
