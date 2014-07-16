@@ -276,3 +276,46 @@ Add Overloaded: 00319.00ms
 ```
 Both tests are much slower than C# - sometimes JavaScript runtimes just won't cooperate - but with inline caches, again, we've killed the overhead from calling an overloaded method.
 
+## So how does it work?
+At its core, this optimization is based on two key observations:
+* JavaScript runtimes are willing to optimize code after an app has started running. When necessary, they will optimize it multiple times.
+* We can replace a method on a given JavaScript object with a new one, and any code calling that method will get the new method.
+
+From these two observations we can come up with a third one:
+* If we replace a method on a given JavaScript object with a new one, it is possible that the JavaScript runtime will optimize code based on the new method.
+
+In practice, we start by generating - on demand, the first time a method is asked for - a 'cold' inline cache that records what was asked for and does a normal, slow invocation. Here's an example from the overloaded method call test case:
+```javascript
+function MethodSignature_CallStatic$0$2$inlineCache1(methodSource, name, ga, arg0, arg1) {
+  var methodKey = this.GetNamedKey(name, true);
+
+  this.$InlineCacheMiss(this, 'CallStatic', name, null, methodKey);
+
+  return methodSource[methodKey](
+    arg0,
+    arg1
+  );
+};
+```
+With the information recorded during this method call, we are able to compile a new 'warm' inline cache, specialized for the specific method being called:
+```javascript
+function MethodSignature_CallStatic$0$2$inlineCache2(methodSource, name, ga, arg0, arg1) {
+  switch (name) {
+    case "Add_Overloaded": 
+      return methodSource['Add_Overloaded$37,37=37'](
+        arg0,
+        arg1
+      );
+    
+    default: 
+      var methodKey = this.GetNamedKey(name, true);
+      this.$InlineCacheMiss(this, 'CallStatic', name, null, methodKey);
+      return methodSource[methodKey](
+        arg0,
+        arg1
+      );
+  }
+};
+```
+Because of the 'default' case, this will still work when called with a new method, and we will update the IC to add cases as appropriate. Once the IC gets too big, we can recompile again to tear it out entirely, and not even pay the cost of the InlineCacheMiss function anymore.
+The best part is that this new inline cache can be inlined and optimized more aggressively than the code would be without the IC. If the caller passes the constant "Add_Overloaded" when calling our IC, and our IC gets inlined, the compiler can trivially identify that it wants the contents of that case block and *throw everything away*.
