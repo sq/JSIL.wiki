@@ -214,4 +214,4 @@ public void Main () {
 }
 ```
 
-The key feature at work here is called 'variance', or as the MSDN documentation refers to it specifically: [Covariance and Contravariance in Generics](http://msdn.microsoft.com/en-us/library/dd799517%28v=vs.110%29.aspx).
+The key feature at work here is called 'variance', or as the MSDN documentation refers to it specifically: [Covariance and Contravariance in Generics](http://msdn.microsoft.com/en-us/library/dd799517%28v=vs.110%29.aspx). When code has been authored with it in mind, the compiler allows you to substitute *more specific* or *less specific* types than the original definition required. In our example, because ```int``` is *more specific* than ```object```, and the interface described T as ```in T```, the compiler knows that it's safe to let us change types that way, and everything works.
