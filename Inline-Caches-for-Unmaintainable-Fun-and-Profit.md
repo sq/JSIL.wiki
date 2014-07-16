@@ -1,6 +1,6 @@
 # (draft)
 
-## What's an inline cache? Why?
+## What's an inline cache?
 
 You may be familiar with the concept of an inline cache, or the term 'PIC' - polymorphic inline cache - used often in discussion of JIT compilers, like the ones used in the SpiderMonkey and V8 javascript runtimes.
 
@@ -91,9 +91,11 @@ function divideSomeNumbers (lhsArray, divisor, resultArray) {
   } else if (divisor === 4)
     return divideSomeNumbersBy4(lhsArray, resultArray);
   } else {
-    // Cache miss! A JIT would likely record the miss here, and consider updating the cache.
-    // A JIT would also notice eventually if most trips through the cache are misses,
-    //  or if the cache has too many entries, and remove it entirely so things stay fast.
+    // Cache miss! A JIT would likely record the miss here, and consider
+    //  updating the cache. It'd notice eventually if most trips through
+    //  the cache are misses, or if the cache has too many entries.
+    // In these cases the IC might be removed entirely for performance.
+
     return divideSomeNumbersByUnknown(lhsArray, divisor, resultArray);
   }
 }
@@ -114,5 +116,46 @@ function divideSomeNumbersByUnknown (lhsArray, rhsArray, resultArray) {
   for (var i = 0, l = lhsArray.length; i < l; i++) {
     resultArray[i] = divide(lhsArray[i], rhsArray[i]);
   }
+}
+```
+
+Now that dynamic call to 'divider' has been replaced: At the top of the function, we do a simple check to see whether we can use any of our existing bitshift functions, and if so, we call out to a specific function - this call's not dynamic - that calls one of our bitshift functions. Because none of these calls are dynamic, it is pretty easy for the compiler to go from this step to inlining everything, and the end result is one big function with fully-optimized sections for each power of two.
+
+Inlining enables all sorts of powerful optimizations, so an inline cache like this is essential to set an optimizer up so it can do even more work on your code to make it run quickly.
+
+## Why are you using an inline cache in JavaScript?
+
+JSIL is a compiler that translates .NET applications - statically typed, written in languages like C# - to JavaScript. At runtime it implements most of the semantics of .NET, including user-defined value types and overloaded methods. For simple applications, this is trivial - the first JSIL prototype was a C# decompiler, changed to produce JavaScript syntax.
+
+Things get complicated when you want to translate complex applications, and you want to make them fast. Specific operations in .NET are not easy to express in JavaScript, and they're particularly difficult to express if you want to expose .NET *libraries* to user-authored JavaScript, instead of just translate whole applications.
+
+For example, let's say you have an overloaded method in C#:
+```csharp
+float Divide (float lhs, float rhs) {
+  return lhs / rhs;
+}
+
+int Divide (int lhs, int rhs) {
+  return lhs / rhs;
+}
+
+void Test () {
+  float a = Divide(1.5, 3);
+  int b = Divide(5, 2);
+} 
+```
+There's no obvious way to express this in javascript. A compiler would probably assign them unique names, and then propagate them through the output code:
+```javascript
+function float_Divide_float_float (lhs, rhs) {
+  return +((+lhs) / (+rhs));
+}
+
+function int_Divide_int_int (lhs, rhs) {
+  return ((lhs | 0) / (rhs | 0)) | 0;
+}
+
+function Test () {
+  var a = float_Divide_float_float(1.5, +3);
+  var b = int_Divide_int_int(5, 2);
 }
 ```
