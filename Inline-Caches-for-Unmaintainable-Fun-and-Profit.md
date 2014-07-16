@@ -170,4 +170,46 @@ So, where was I?
 
 ## Inline caches. Why inline caches?
 
-Oh, right. So, once we give up and decide that some things have to happen at runtime - as it turns out they happen at runtime even in our nice static language, C# - we have to figure out how to make all this work. Where before you would have had the compiler do all the hard work, now we have to do a bunch of this type system magic in JavaScript, at runtime, and try to do it efficiently.
+Oh, right. So, once we give up and decide that some things have to happen at runtime - as it turns out they happen at runtime even in our nice static language, C# - we have to figure out how to make all this work. Where before you would have had the compiler do the heavy lifting, now we have to do a bunch of this type system magic in JavaScript and try to do it efficiently.
+
+One commonly used feature in C#, interfaces, turns out to require this kind of magic - albeit in a less common case. A simple C# interface and implementation would look like this:
+
+```csharp
+public interface Printer<in T> {
+  void Print(T value);
+}
+
+public class ConsolePrinter : Printer<object> {
+  public void Print (object value) {
+    Console.WriteLine(value);
+  }
+}
+```
+Given that implementation, it's probably obvious that this works:
+```csharp
+public void PrintFive (Printer<object> printer) {
+  object five = 5;
+  printer.Print(five);
+}
+
+public void Main () {
+  var printer = new ConsolePrinter();
+  PrintFive(printer);
+}
+```
+But what about this? Why does it work?
+```csharp
+public void PrintFive (
+// *************************
+  Printer<int> printer
+// *************************
+) {
+  int five = 5;
+  printer.Print(five);
+}
+
+public void Main () {
+  var printer = new ConsolePrinter();
+  PrintFive(printer);
+}
+```
