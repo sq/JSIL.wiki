@@ -213,3 +213,5 @@ public void Main () {
   PrintFive(printer);
 }
 ```
+
+The key feature at work here is called 'variance', or as the MSDN documentation refers to it specifically: [Covariance and Contravariance in Generics](http://msdn.microsoft.com/en-us/library/dd799517%28v=vs.110%29.aspx).
