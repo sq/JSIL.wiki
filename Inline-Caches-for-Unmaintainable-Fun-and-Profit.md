@@ -1,6 +1,6 @@
 (draft)
 
-## So, inline caches!
+## What's an inline cache? Why?
 
 You may be familiar with the concept of an inline cache, or the term 'PIC' - polymorphic inline cache - used often in discussion of JIT compilers, like the ones used in the SpiderMonkey and V8 javascript runtimes.
 
@@ -62,3 +62,55 @@ function divideSomeNumbers (lhsArray, divisor, resultArray) {
 ```
 
 Cool, that looks good. But wait! We replaced a call to a known method - ```divide``` - with a call to a method that is chosen at runtime. And that method depends on the arguments to our function! Did we just make it slower? Quite possibly - unless the JIT is smart enough, every call to ```divider``` will be a virtual call of some sort, and this might prevent inlining and other key optimizations.
+
+Let's take a look at a naive version of the code a compiler might generate for an inline cache:
+
+```javascript
+function divide (lhs, rhs) {
+  return lhs / rhs;
+}
+function divideBy2 (lhs) {
+  return lhs >> 1;
+}
+function divideBy4 (lhs) {
+  return lhs >> 2;
+}
+
+function divideSomeNumbers (lhsArray, divisor, resultArray) {
+  if (
+       (lhsArray.length !== rhsArray.length) ||
+       (lhsArray.length !== resultArray.length)
+     )
+    throw new Error("Arrays must be the same size");
+
+  // Inline cache
+  if (divisor === 2) {
+    return divideSomeNumbersBy2(lhsArray, resultArray);
+  } else if (divisor === 4)
+    return divideSomeNumbersBy4(lhsArray, resultArray);
+  } else {
+    // Cache miss! A JIT would likely record the miss here, and consider updating the cache.
+    // A JIT would also notice eventually if most trips through the cache are misses,
+    //  or if the cache has too many entries, and remove it entirely so things stay fast.
+    return divideSomeNumbersByUnknown(lhsArray, divisor, resultArray);
+  }
+}
+
+function divideSomeNumbersBy2 (lhsArray, resultArray) {
+  for (var i = 0, l = lhsArray.length; i < l; i++) {
+    resultArray[i] = divideBy2(lhsArray[i]);
+  }
+}
+
+function divideSomeNumbersBy4 (lhsArray, resultArray) {
+  for (var i = 0, l = lhsArray.length; i < l; i++) {
+    resultArray[i] = divideBy4(lhsArray[i]);
+  }
+}
+
+function divideSomeNumbersByUnknown (lhsArray, rhsArray, resultArray) {
+  for (var i = 0, l = lhsArray.length; i < l; i++) {
+    resultArray[i] = divide(lhsArray[i], rhsArray[i]);
+  }
+}
+```
