@@ -215,16 +215,17 @@ Hold on a second, what...
 ```csharp
 public void Main () {
   StringProvider provider = new StringProvider();  
-  ValueProvider<object> objectProvider = provider;
-  ValueProvider<string> stringProvider = provider;
 
+  ValueProvider<object> objectProvider = provider;
   Console.WriteLine(objectProvider.GetValue());
+
+  ValueProvider<string> stringProvider = provider;
   Console.WriteLine(stringProvider.GetValue());
 }
 ```
-I'm not going to like what this prints, am I?
+This's going to print 'ObjectProvider.GetValue' and 'StringProvider.GetValue', right? It seems like that's the only logical thing that could
 ```
 StringProvider.GetValue
 StringProvider.GetValue
 ```
-Well then. Welcome to the wonderful world of generic interface variance: *where a type can implement the same interface multiple times*. The only way to implement this is to decide *at runtime* what method to call, and we have to decide by looking at all the valid candidates.
+Oh. Well then. Welcome to the wonderful world of generic interface variance: *where a type can implement the same interface multiple times*. The only way to implement this is to decide *at runtime* what method to call, and we have to decide by looking at all the valid candidates.
