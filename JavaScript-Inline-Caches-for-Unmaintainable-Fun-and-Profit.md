@@ -191,26 +191,30 @@ public interface ValueProvider<out T> {
   T GetValue();
 }
 
-public class ObjectProvider : ValueProvider<object> {
-  public object GetValue () {
-    return "ObjectProvider.GetValue";
+public class StringProvider : ValueProvider<string> {
+  public string GetValue () {
+    return "StringProvider.GetValue";
   }
 }
 ```
 Given that implementation, it's probably obvious that this works:
 ```csharp
-public void Main () {
-  ValueProvider<object> provider = new ObjectProvider();
-  object value = provider.GetValue();
-  Console.WriteLine(value); // Prints 'ObjectProvider.GetValue'
+public static class Program {
+  public static void Main () {
+    ValueProvider<string> provider = new StringProvider();
+    string value = provider.GetValue();
+    Console.WriteLine(value); // Prints 'StringProvider.GetValue'
+  }
 }
 ```
 But what about this? Why does it work?
 ```csharp
-public void Main () {
-  ValueProvider<string> provider = new ObjectProvider();
-  string value = provider.GetValue();
-  Console.WriteLine(value); // Prints 'ObjectProvider.GetValue'
+public static class Program {
+  public static void Main () {
+    ValueProvider<object> provider = new StringProvider();
+    object value = provider.GetValue();
+    Console.WriteLine(value); // Prints 'StringProvider.GetValue'
+  }
 }
 ```
 
