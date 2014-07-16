@@ -208,7 +208,7 @@ public static class Program {
     };
     
     ValueProvider<string> stringProvider = provider;
-    Console.WriteLine(stringProvider.GetValue());
+    Console.WriteLine(stringProvider.GetValue()); // prints "string"
   }
 }
 ```
@@ -221,7 +221,7 @@ public static class Program {
     };
     
     ValueProvider<object> objectProvider = provider;
-    Console.WriteLine(objectProvider.GetValue());
+    Console.WriteLine(objectProvider.GetValue()); // prints "string"
   }
 }
 ```
@@ -254,10 +254,10 @@ public static class Program {
   }
 }
 ```
-This's going to print 'ObjectProvider.GetValue' and 'StringProvider.GetValue', right? It seems like that's the only logical thing that could
+This's going to print ```object``` and ```string```, right? It seems like that's the only logical thing that could
 ```
-StringProvider.GetValue
-StringProvider.GetValue
+string
+string
 ```
 Oh. Well then. Welcome to the wonderful world of generic interface variance: *where a type can implement the same interface multiple times*. The only way to implement this is to decide *at runtime* what method to call, and we have to decide by looking at all the valid candidates.
 
