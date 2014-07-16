@@ -318,4 +318,7 @@ function MethodSignature_CallStatic$0$2$inlineCache2(methodSource, name, ga, arg
 };
 ```
 Because of the ```default``` case, this will still work when called with a name we haven't seen before, and we will update the IC to add cases as appropriate. Once the IC gets too big, we can recompile again to tear it out entirely, and not even pay the cost of the ```$InlineCacheMiss``` function anymore.
-The best part is that this new inline cache can be inlined and optimized more aggressively than the code would be without the IC. If the caller passes the constant ```"Add_Overloaded"``` when calling our IC, and our IC gets inlined, the compiler can trivially identify that it wants the contents of that case block and *throw everything else away*.
+
+The best part is that this new inline cache can be inlined and optimized more aggressively than the code would be without the IC. If the caller passes the constant ```"Add_Overloaded"``` when calling our IC, and our IC gets inlined, the compiler can trivially identify that it wants the contents of that case block and *throw everything else away*. 
+
+You can see that the warm inline cache contains the specific or 'mangled' name for the method being called; this means that we can be certain we're always *directly* calling the exact method we want, without relying on a compiler to figure everything out when we first generate our JS. Plus, this is something an end user can interact with when writing JS.
