@@ -332,3 +332,7 @@ You can see that the warm inline cache contains the specific or 'mangled' name f
 ## Okay, let's see some source code!
 Sure!
 [This source file here, JSIL.Core.js](https://github.com/sq/JSIL/blob/db878c56fa12b7d8427fa84e4ce79b477a4a728e/Libraries/JSIL.Core.js#L7008), lines 7008-7413, contains most of the essential magic that implements my inline caches. It even has comments!
+
+## Thanks for reading!
+
+This post is still a draft, so please share your thoughts and comments with me on twitter at [@antumbral](http://twitter.com/antumbral) or via email (kg at luminance dot org).
