@@ -5,7 +5,7 @@ This is an overview of an optimization technique I've been using in JSIL for a w
 Already familiar with what an inline cache is, but not familiar with C# and you want to know why I'm using them?  
 **Skip to [Why are you using an inline cache in JavaScript?](#why-are-you-using-an-inline-cache-in-javascript)**.
 
-Just want to get to the benchmark timings and an explanation of how my JavaScript inline caches work?  
+Want the benchmark timings and an explanation of how my JavaScript inline caches work?  
 **Skip to [Just how slow is your code without inline caches?](#just-how-slow-is-your-code-without-inline-caches)**.
 
 Just want to read some source code? **[I get it.](#okay-lets-see-some-source-code)**
