@@ -1,10 +1,14 @@
-# (draft)
+## JavaScript Inline Caches for Unmaintainable Fun and Profit
+
+This is an overview of an optimization technique I've been using in JSIL for a while, where you create and update polymorphic inline caches in your JavaScript code at runtime so that it can stay fast while adapting to unexpected changes.
 
 Already familiar with what an inline cache is, but not familiar with C# and you want to know why I'm using them?  
 **Skip to [Why are you using an inline cache in JavaScript?](#why-are-you-using-an-inline-cache-in-javascript)**.
 
-Just want to get to the timings and an explanation of how my JavaScript inline caches work?  
+Just want to get to the benchmark timings and an explanation of how my JavaScript inline caches work?  
 **Skip to [Just how slow is your code without inline caches?](#just-how-slow-is-your-code-without-inline-caches)**.
+
+Want to look at source code? [I get it.](#okay-lets-see-some-source-code)
 
 ## What's an inline cache?
 
@@ -322,3 +326,7 @@ Because of the ```default``` case, this will still work when called with a name 
 The best part is that this new inline cache can be inlined and optimized more aggressively than the code would be without the IC. If the caller passes the constant ```"Add_Overloaded"``` when calling our IC, and our IC gets inlined, the compiler can trivially identify that it wants the contents of that case block and *throw everything else away*. 
 
 You can see that the warm inline cache contains the specific or 'mangled' name for the method being called; this means that we can be certain we're always *directly* calling the exact method we want, without relying on a compiler to figure everything out when we first generate our JS. Plus, this is something an end user can interact with when writing JS.
+
+## Okay, let's see some source code!
+Sure!
+[This source file here, JSIL.Core.js](https://github.com/sq/JSIL/blob/db878c56fa12b7d8427fa84e4ce79b477a4a728e/Libraries/JSIL.Core.js#L7008), lines 7008-7413, contains most of the essential magic that implements my inline caches. It even has comments!
