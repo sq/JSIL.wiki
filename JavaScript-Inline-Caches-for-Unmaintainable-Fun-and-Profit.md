@@ -191,9 +191,11 @@ public interface ValueProvider<out T> {
   T GetValue();
 }
 
-public class StringProvider : ValueProvider<string> {
-  public string GetValue () {
-    return "StringProvider.GetValue";
+public class GenericProvider<T> : ValueProvider<T> {
+  public T TValue;
+  
+  T ValueProvider<T>.GetValue () {
+    return TValue;
   }
 }
 ```
@@ -201,9 +203,12 @@ Given that implementation, it's probably obvious that this works:
 ```csharp
 public static class Program {
   public static void Main () {
-    ValueProvider<string> provider = new StringProvider();
-    string value = provider.GetValue();
-    Console.WriteLine(value); // Prints 'StringProvider.GetValue'
+    var provider = new GenericProvider<string> {
+      TValue = "string"
+    };
+    
+    ValueProvider<string> stringProvider = provider;
+    Console.WriteLine(stringProvider.GetValue());
   }
 }
 ```
@@ -211,9 +216,12 @@ But what about this? Why does it work?
 ```csharp
 public static class Program {
   public static void Main () {
-    ValueProvider<object> provider = new StringProvider();
-    object value = provider.GetValue();
-    Console.WriteLine(value); // Prints 'StringProvider.GetValue'
+    var provider = new GenericProvider<string> {
+      TValue = "string"
+    };
+    
+    ValueProvider<object> objectProvider = provider;
+    Console.WriteLine(objectProvider.GetValue());
   }
 }
 ```
@@ -221,22 +229,29 @@ public static class Program {
 The key feature at work here is called 'variance', or as the MSDN documentation refers to it specifically: [Covariance and Contravariance in Generics](http://msdn.microsoft.com/en-us/library/dd799517%28v=vs.110%29.aspx). When code has been authored with it in mind, the compiler allows you to substitute *more specific* or *less specific* types than the original definition required. In our example, because ```string``` is *more specific* than ```object```, and the interface described T as ```out T```, the compiler knows that it's safe to let us change types that way, and everything works.
 
 ```csharp
-public class StringProvider : ObjectProvider, ValueProvider<string> {
-  public string GetValue () {
-    return "StringProvider.GetValue";
+public class DerivedGenericProvider<T, T2> : GenericProvider<T>, ValueProvider<T2> {
+  public T2 T2Value;
+  
+  T2 ValueProvider<T2>.GetValue () {
+    return T2Value;
   }
 }
 ```
 Hold on a second, what...
 ```csharp
-public void Main () {
-  StringProvider provider = new StringProvider();  
+public static class Program {
+  public static void Main () {
+    var provider = new DerivedGenericProvider<object, string> {
+      TValue = "object",
+      T2Value = "string"
+    };
 
-  ValueProvider<object> objectProvider = provider;
-  Console.WriteLine(objectProvider.GetValue());
+    ValueProvider<object> objectProvider = provider;
+    Console.WriteLine(objectProvider.GetValue());
 
-  ValueProvider<string> stringProvider = provider;
-  Console.WriteLine(stringProvider.GetValue());
+    ValueProvider<string> stringProvider = provider;
+    Console.WriteLine(stringProvider.GetValue());
+  }
 }
 ```
 This's going to print 'ObjectProvider.GetValue' and 'StringProvider.GetValue', right? It seems like that's the only logical thing that could
