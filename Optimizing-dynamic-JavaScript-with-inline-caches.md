@@ -1,4 +1,5 @@
-## JavaScript Inline Caches for Unmaintainable Fun and Profit
+## Optimizing dynamic JavaScript with inline caches
+or, JavaScript inline caches for unmaintainable fun and profit
 
 This is an overview of an optimization technique I've been using in JSIL for a while, where you create and update polymorphic inline caches in your JavaScript code at runtime so that it can stay fast while adapting to unexpected changes.
 
