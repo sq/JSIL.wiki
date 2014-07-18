@@ -476,6 +476,11 @@ var result = signature.CallVirtual(
 Sure!
 [This source file here, JSIL.Core.js](https://github.com/sq/JSIL/blob/db878c56fa12b7d8427fa84e4ce79b477a4a728e/Libraries/JSIL.Core.js#L7008), lines 7008-7413, contains most of the essential magic that implements my inline caches. It even has comments!
 
+## Final thoughts
+When applying complicated optimizations like this - and in general, when trying to fine-tune performance for JavaScript - it's important to exhaustively and repeatedly test your changes. For most JSIL optimizations, I have a set of microbenchmarks extracted from real applications that I run on every commit, to make sure performance hasn't regressed. Alongside this, I run real applications compiled with the latest build of JSIL on a periodic basis, examining their overall framerate and taking a look at profiles to see if any new hotspots have appeared. Sometimes I run my performance test cases across a variety of browsers - release and development channels of Firefox and Chrome, occasionally IE - to see if a particular browser has dramatically improved or regressed. This often results in bug reports against a particular browser or JavaScript engine.
+
+If your goal is to write the fastest possible JavaScript for your libraries or applications, you may need to go to those same lengths. For many applications, it's not worth the trouble - so resist the temptation to go nuts micro-optimizing something that really isn't particularly slow to begin with :-)
+
 ## Thanks for reading!
 
 This post is still a draft, so please share your thoughts and comments with me on twitter at [@antumbral](http://twitter.com/antumbral) or via email (kg at luminance dot org).
