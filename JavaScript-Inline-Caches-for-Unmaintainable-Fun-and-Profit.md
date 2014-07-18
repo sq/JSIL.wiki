@@ -7,7 +7,7 @@ This post is still a draft, so please share your thoughts and comments with me o
 Already familiar with what an inline cache is, but not familiar with C# and you want to know why I'm using them?  
 **Skip to [Why are you using an inline cache in JavaScript?](#why-are-you-using-an-inline-cache-in-javascript)**
 
-[How does it work?](#how-does-it-work)
+[How does it work?](#so-how-does-it-work)
 
 [Why not just use ```Function.call``` or ```Function.apply```?](#so-wait-why-arent-you-just-using-functioncall-or-functionapply)
 
