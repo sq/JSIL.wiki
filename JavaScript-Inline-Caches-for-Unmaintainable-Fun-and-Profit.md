@@ -424,6 +424,49 @@ JSIL.MethodSignature.prototype.$RecompileInlineCache = function (target, callMet
 
 This function is also pretty simple: It invokes the function responsible for compiling ICs, updates the compilation cache (if it's enabled), then figures out where the old IC lived and replaces it (the ```SetValueProperty``` operation at the bottom), typically on a class's prototype. Replacing it may cause code that uses it to get recompiled, but after all that is said and done, the new IC will be in use and the JIT will have an opportunity to inline and fully optimize functions that use it.
 
+## So wait, why aren't you just using ```Function.call``` or ```Function.apply```?
+A great question! In theory, you could just use ```.call``` or ```.apply``` where these ICs are currently being used. The code would work, and modern JITs don't *utterly* fail on uses of those methods like they used to. There are a few reasons not to use them, however:
+
+These specialized ICs have a fixed list of arguments, and a fixed set of argument types. In this case, each instance of ```MethodSignature``` is a list of specific argument types, and you combine a method name with a method signature to call a specific overload of a specific method. This means that a compiled application has one ```MethodSignature``` instance for each unique combination of argument types, and any code path calling an overloaded method with those types will go through the signature.
+
+The downside to the shared ```MethodSignature``` objects is the need for the IC - we can't just hard-code the method name. But the upside is that the signature information being reused saves a considerable amount of memory, and makes it more likely that a signature's support code will be 'hot' (from being frequently used) enough to get fully optimized.
+
+Having the fixed list of arguments provided by the ```MethodSignature``` means that the JIT *never* has to guess or make an effort to infer types - once it's observed a MethodSignature in use a couple times, it knows that all the types are constant (with the exception of the object you're calling the method on; that type will tend to vary.) This makes it much easier for the JIT to generate efficient code (less type checks are necessary) and means it won't have to recompile as often.
+
+Given that we want to use the MethodSignature to provide good type information and be precise about what method we're calling, it makes sense to consider whether we can pass that type information all the way down the call chain.
+
+If we use ```Function.call``` or ```Function.apply``` inside the MethodSignature to call the actual function body, we're effectively throwing away the type information: There's no easy way for a JIT to collect useful type information about arguments to those functions, because they are used to call all sorts of diverse functions, and even worse, ```apply```'s arguments are inside an array.
+
+Worse still, ```call``` and ```apply``` still tend to pose an issue when the JIT wants to inline functions, because it becomes very difficult to know the exact target of the method call. If you remember, we aid the JIT here with our inline cache by calling a specific named method (```methodSource["foo"]```) to ensure that it's easy to inline. ```call``` and ```apply``` are even worse than ```methodSource[x]``` because not only is the target unknown, but it's possible that special care will need to be taken to deal with scenarios where the number or types of arguments don't match. (If you examine uses of ```call``` and ```apply``` in the SpiderMonkey profiler, you will in fact see a considerable amount of time spent in the JS runtime dealing with argument lists.)
+
+All this put together gives us good reasons to try and generate a specialized function for each MethodSignature, responsible for calling a given target function with a provided name. That's where the IC comes into play. The end result after all this is put into action is that you can do something like this...
+
+```javascript
+var adder = ...;
+var signature = new JSIL.MethodSignature(
+  // return type
+  System.Int32,
+  // generic arguments
+  [],
+  // argument types
+  [System.Int32, System.Int32]
+);
+
+var result = signature.CallVirtual(
+  // method name
+  "Add", 
+  // generic arguments
+  null, 
+  // this-reference
+  adder,
+  // arguments
+  50,
+  7
+);
+```
+
+... and in the real world, it is possible for *everything* that happens there to get inlined!
+
 ## Okay, let's see some source code!
 Sure!
 [This source file here, JSIL.Core.js](https://github.com/sq/JSIL/blob/db878c56fa12b7d8427fa84e4ce79b477a4a728e/Libraries/JSIL.Core.js#L7008), lines 7008-7413, contains most of the essential magic that implements my inline caches. It even has comments!
