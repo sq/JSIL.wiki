@@ -465,7 +465,7 @@ var result = signature.CallVirtual(
 );
 ```
 
-... and in the real world, it is possible for *everything* that happens there to get inlined!
+... and in the real world, it is possible for *everything* that happens there to get inlined, producing code with very few type checks!
 
 ## Okay, let's see some source code!
 Sure!
