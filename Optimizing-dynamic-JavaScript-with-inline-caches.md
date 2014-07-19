@@ -51,15 +51,15 @@ If we want to do this ourselves, we might introduce a lookup somewhere:
 
 ```javascript
 var dividers = {
-  "2": function divideBy2 (lhs) {
+  "2": function divideBy2 (lhs, unused) {
     return lhs >> 1;
   },
-  "4": function divideBy4 (lhs) {
+  "4": function divideBy4 (lhs, unused) {
     return lhs >> 2;
   }
 }
 
-function divide (lhs, rhs) {
+function divideByNumber (lhs, rhs) {
   return lhs / rhs;
 }
 
@@ -71,7 +71,7 @@ function divideSomeNumbers (lhsArray, divisor, resultArray) {
 
   var divider = dividers[divisor];
   if (!divider)
-    divider = divide;
+    divider = divideByNumber;
 
   for (var i = 0, l = lhsArray.length; i < l; i++) {
     resultArray[i] = divider(lhsArray[i], divisor);
@@ -84,7 +84,7 @@ Cool, that looks good. But wait! We replaced a call to a known method - ```divid
 Let's take a look at a naive version of the code a compiler might generate for an inline cache:
 
 ```javascript
-function divide (lhs, rhs) {
+function divideByNumber (lhs, rhs) {
   return lhs / rhs;
 }
 function divideBy2 (lhs) {
@@ -129,7 +129,7 @@ function divideSomeNumbersBy4 (lhsArray, resultArray) {
 
 function divideSomeNumbersByUnknown (lhsArray, divisor, resultArray) {
   for (var i = 0, l = lhsArray.length; i < l; i++) {
-    resultArray[i] = divide(lhsArray[i], divisor);
+    resultArray[i] = divideByNumber(lhsArray[i], divisor);
   }
 }
 ```
