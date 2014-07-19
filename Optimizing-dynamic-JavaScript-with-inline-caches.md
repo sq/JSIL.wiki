@@ -32,9 +32,7 @@ function divide (lhs, rhs) {
 }
 
 function divideSomeNumbers (lhsArray, divisor, resultArray) {
-  if (
-       (lhsArray.length !== resultArray.length)
-     )
+  if (lhsArray.length !== resultArray.length)
     throw new Error("Arrays must be the same size");
 
   for (var i = 0, l = lhsArray.length; i < l; i++) {
@@ -64,9 +62,7 @@ function divideByNumber (lhs, rhs) {
 }
 
 function divideSomeNumbers (lhsArray, divisor, resultArray) {
-  if (
-       (lhsArray.length !== resultArray.length)
-     )
+  if (lhsArray.length !== resultArray.length)
     throw new Error("Arrays must be the same size");
 
   var divider = dividers[divisor];
@@ -95,9 +91,7 @@ function divideBy4 (lhs) {
 }
 
 function divideSomeNumbers (lhsArray, divisor, resultArray) {
-  if (
-       (lhsArray.length !== resultArray.length)
-     )
+  if (lhsArray.length !== resultArray.length)
     throw new Error("Arrays must be the same size");
 
   // Inline cache
