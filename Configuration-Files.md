@@ -38,6 +38,12 @@ A configuration file is a single JSON dictionary. The dictionary can contain the
   </tr>
 
   <tr>
+    <td><tt>CodeGenerator</tt></td>
+    <td>Dictionary</td>
+    <td colspan="2"><center><b>See the 'Code Generator Settings' section below.</b></center></td>
+  </tr>
+
+  <tr>
     <td><tt>FrameworkVersion</tt></td>
     <td>Float</td>
     <td><i>automatic</i></td>
@@ -63,12 +69,6 @@ A configuration file is a single JSON dictionary. The dictionary can contain the
     <td>Boolean</td>
     <td><tt>true</tt></td>
     <td>If true, any assembly loaded for translation will be automatically scanned for dependent assemblies, and those dependent assemblies will be loaded and translated with it. This is necessary in order to produce working JavaScript, but you can disable it if you are certain that none of the dependent assemblies' types or functions are used.</td>
-  </tr>
-
-  <tr>
-    <td><tt>Optimizer</tt></td>
-    <td>Dictionary</td>
-    <td colspan="2"><center><b>See the 'Optimizer Settings' section below.</b></center></td>
   </tr>
 
   <tr>
