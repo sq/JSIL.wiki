@@ -134,6 +134,12 @@ The jsilConfig object is a JSON-style dictionary. The following keys can be prov
     <td><tt>false</tt></td>
     <td>If true, the JSIL support libraries for localStorage filesystem emulation will be loaded. localStorage filesystem emulation provides a writable filesystem that you can access with the standard .NET File APIs that is automatically saved by the user's browser in localStorage. The XNA <tt>StorageDevice</tt>/<tt>StorageContainer</tt> APIs will also utilize this to save games.</td>
   </tr>
+  <tr>
+    <td><tt>interpreter</tt></td>
+    <td>Boolean</td>
+    <td><tt>false</tt></td>
+    <td>If true, the JSIL support libraries for LINQ Expressions interpretation will be loaded (about 2Mb). It will provide support for LambdaExpression and Expression<Delegate> Compile method, but will work only if System.Colocal assembly was translated with BCL proxies.</td>
+  </tr>
 </table>
 
 <table>
