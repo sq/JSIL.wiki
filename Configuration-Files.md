@@ -10,133 +10,171 @@ JSILc allows you to control translation of your applications and libraries by pr
 A configuration file is a single JSON dictionary. The dictionary can contain the following setting keys:
 
 <table>
-  <tr><th>Key</th><th>Type</th><th>Default Value</th><th>Description</th></tr>
+  <tr><th>Key</th><th>Type</th><th>Default Value</th></tr>
   <tr>
     <td><tt>AnalyzerSettings</tt></td>
     <td>Dictionary</td>
-    <td colspan="2"><center><b>See the 'Analyzer Settings' section below.</b></center></td>
+  </tr>
+  <tr>
+    <td colspan="3"><center><b>See the 'Analyzer Settings' section below.</b></center></td>
   </tr>
 
   <tr>
     <td><tt>ApplyDefaults</tt></td>
     <td>Boolean</td>
     <td><tt>true</tt></td>
-    <td>If true, the default project settings will be applied from <tt>defaults.jsilconfig</tt>. Note that default project settings never override settings you have specified yourself.</td>
+  </tr>
+  <tr>
+    <td colspan="3">If true, the default project settings will be applied from <tt>defaults.jsilconfig</tt>. Note that default project settings never override settings you have specified yourself.</td>
   </tr>
 
   <tr>
     <td><tt>Assemblies</tt></td>
     <td>Dictionary</td>
-    <td colspan="2"><center><b>See the 'Assembly Settings' section below.</b></center></td>
+  </tr>
+  <tr>
+    <td colspan="3"><center><b>See the 'Assembly Settings' section below.</b></center></td>
   </tr>
 
   <tr>
     <td><tt>AutoLoadConfigFiles</tt></td>
     <td>Boolean</td>
     <td><tt>true</tt></td>
-    <td>If true, JSILc will automatically search for and load .jsilconfig files next to solutions and assemblies, as described above.</td>
+  </tr>
+  <tr>
+    <td colspan="3">If true, JSILc will automatically search for and load .jsilconfig files next to solutions and assemblies, as described above.</td>
   </tr>
 
   <tr>
     <td><tt>CodeGenerator</tt></td>
     <td>Dictionary</td>
-    <td colspan="2"><center><b>See the 'Code Generator Settings' section below.</b></center></td>
+  </tr>
+  <tr>
+    <td colspan="3"><center><b>See the 'Code Generator Settings' section below.</b></center></td>
   </tr>
 
   <tr>
     <td><tt>FrameworkVersion</tt></td>
     <td>Float</td>
     <td><i>automatic</i></td>
-    <td>Allows you to specify which version of the .NET framework your application uses. Currently, JSILc only supports <tt>3.5</tt> and <tt>4.0</tt>.</td>
+  </tr>
+  <tr>
+    <td colspan="3">Allows you to specify which version of the .NET framework your application uses. Currently, JSILc only supports <tt>3.5</tt> and <tt>4.0</tt>.</td>
   </tr>
 
   <tr>
     <td><tt>GenerateContentManifest</tt></td>
     <td>Boolean</td>
     <td><tt>true</tt></td>
-    <td>If true, the <tt>.manifest.js</tt> file produced by JSIL will include a content manifest listing the paths and sizes of all the scripts and other content referenced by your project. For XNA games, this will include all your XNA assets. This manifest can be used in order to automatically load all the necessary files for your application (<tt>JSIL.Browser.js</tt> uses it automatically if present).</td>
+  </tr>
+  <tr>
+    <td colspan="3">If true, the <tt>.manifest.js</tt> file produced by JSIL will include a content manifest listing the paths and sizes of all the scripts and other content referenced by your project. For XNA games, this will include all your XNA assets. This manifest can be used in order to automatically load all the necessary files for your application (<tt>JSIL.Browser.js</tt> uses it automatically if present).</td>
   </tr>
 
   <tr>
     <td><tt>GenerateSkeletonsForStubbedAssemblies</tt></td>
     <td>Boolean</td>
     <td><tt>false</tt></td>
-    <td>If true, any stubbed assemblies translated will be produced as a 'skeleton', where the class definitions are replaced with <tt>JSIL.ImplementExternals</tt> calls and each method body is replaced with a <tt>throw</tt> statement. These skeletons can easily be copy-pasted to create your own JavaScript implementation of .NET libraries.</td>
+  </tr>
+  <tr>
+    <td colspan="3">If true, any stubbed assemblies translated will be produced as a 'skeleton', where the class definitions are replaced with <tt>JSIL.ImplementExternals</tt> calls and each method body is replaced with a <tt>throw</tt> statement. These skeletons can easily be copy-pasted to create your own JavaScript implementation of .NET libraries.</td>
   </tr>
 
   <tr>
     <td><tt>IncludeDependencies</tt></td>
     <td>Boolean</td>
     <td><tt>true</tt></td>
-    <td>If true, any assembly loaded for translation will be automatically scanned for dependent assemblies, and those dependent assemblies will be loaded and translated with it. This is necessary in order to produce working JavaScript, but you can disable it if you are certain that none of the dependent assemblies' types or functions are used.</td>
+  </tr>
+  <tr>
+    <td colspan="3">If true, any assembly loaded for translation will be automatically scanned for dependent assemblies, and those dependent assemblies will be loaded and translated with it. This is necessary in order to produce working JavaScript, but you can disable it if you are certain that none of the dependent assemblies' types or functions are used.</td>
   </tr>
 
   <tr>
     <td><tt>OutputDirectory</tt></td>
     <td>String</td>
     <td><i>none</i></td>
-    <td>Specifies the location where all output JavaScript, Manifests and log files will be placed. Supports [[Variable Expansion]].</td>
+  </tr>
+  <tr>
+    <td colspan="3">Specifies the location where all output JavaScript, Manifests and log files will be placed. Supports [[Variable Expansion]].</td>
   </tr>
 
   <tr>
     <td><tt>Profile</tt></td>
     <td>String</td>
     <td><i>automatic</i></td>
-    <td>Specifies the name of a specific Profile to use during translation.</td>
+  </tr>
+  <tr>
+    <td colspan="3">Specifies the name of a specific Profile to use during translation.</td>
   </tr>
 
   <tr>
     <td><tt>ProfileSettings</tt></td>
     <td>Dictionary</td>
-    <td colspan="2"><center>Specifies settings for the profile being used during translation. The default profile has no settings.</center></td>
+  </tr>
+  <tr>
+    <td colspan="3">Specifies settings for the profile being used during translation. The default profile has no settings.</td>
   </tr>
 
   <tr>
     <td><tt>SolutionBuilder</tt></td>
     <td>Dictionary</td>
-    <td colspan="2"><center><b>See the 'Solution Builder Settings' section below.</b></center></td>
+  </tr>
+  <tr>
+    <td colspan="3"><center><b>See the 'Solution Builder Settings' section below.</b></center></td>
   </tr>
 
   <tr>
     <td><tt>UseDefaultProxies</tt></td>
     <td>Boolean</td>
     <td><tt>true</tt></td>
-    <td>If true, JSILc will automatically load the default proxies library for the <tt>FrameworkVersion</tt> you've specified. If false, no default proxies library will be loaded and you must specify one yourself. This is useful if you are using a custom version of mscorlib.</td>
+  </tr>
+  <tr>
+    <td colspan="3">If true, JSILc will automatically load the default proxies library for the <tt>FrameworkVersion</tt> you've specified. If false, no default proxies library will be loaded and you must specify one yourself. This is useful if you are using a custom version of mscorlib.</td>
   </tr>
 
   <tr>
     <td><tt>UseLocalProxies</tt></td>
     <td>Boolean</td>
     <td><tt>true</tt></td>
-    <td>If true, JSILc will automatically scan each translated assembly for Proxies to apply during the translation process. If false, only Proxy libraries loaded explicitly using the Proxies setting (below, in Assembly Settings) will be used.</td>
+  </tr>
+  <tr>
+    <td colspan="3">If true, JSILc will automatically scan each translated assembly for Proxies to apply during the translation process. If false, only Proxy libraries loaded explicitly using the Proxies setting (below, in Assembly Settings) will be used.</td>
   </tr>
 
   <tr>
     <td><tt>ProxyWarnings</tt></td>
     <td>Boolean</td>
     <td><tt>false</tt></td>
-    <td>If true, JSILc will output diagnostic information at the end of each translation, listing specific proxies and proxy members that were never used. This can help you identify proxies that were written incorrectly (typos, etc.)</td>
+  </tr>
+  <tr>
+    <td colspan="3">If true, JSILc will output diagnostic information at the end of each translation, listing specific proxies and proxy members that were never used. This can help you identify proxies that were written incorrectly (typos, etc.)</td>
   </tr>
 
   <tr>
     <td><tt>UseSymbols</tt></td>
     <td>Boolean</td>
     <td><tt>true</tt></td>
-    <td>If true, JSILc will search for .pdb/.mdb symbols for each loaded assembly, and use variable names from the symbols to improve the quality of the output JavaScript.</td>
+  </tr>
+  <tr>
+    <td colspan="3">If true, JSILc will search for .pdb/.mdb symbols for each loaded assembly, and use variable names from the symbols to improve the quality of the output JavaScript.</td>
   </tr>
 
   <tr>
     <td><tt>UseThreads</tt></td>
     <td>Boolean</td>
     <td><tt>true</tt></td>
-    <td>If true, JSILc will attempt to use multiple threads for translation. This typically provides a 25-50% speedup per-core when decompiling .NET assemblies and optimizing output JavaScript. Note, however, that this may increase memory usage or cause you to hit bugs in the compiler, so you may wish to try turning it off if you run into problems.</td>
+  </tr>
+  <tr>
+    <td colspan="3">If true, JSILc will attempt to use multiple threads for translation. This typically provides a 25-50% speedup per-core when decompiling .NET assemblies and optimizing output JavaScript. Note, however, that this may increase memory usage or cause you to hit bugs in the compiler, so you may wish to try turning it off if you run into problems.</td>
   </tr>
 
   <tr>
     <td><tt>FilenameEscapeRegex</tt></td>
     <td>String</td>
     <td><tt>null</tt></td>
-    <td>If specified, any characters matching this regex in output filenames will be replaced with underscores.</td>
+  </tr>
+  <tr>
+    <td colspan="3">If specified, any characters matching this regex in output filenames will be replaced with underscores.</td>
   </tr>
 
 </table>
