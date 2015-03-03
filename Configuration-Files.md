@@ -398,18 +398,22 @@ JSIL can use different code-analyzers plugins. This section should be used to pr
 ### DCE Settings
 Dead code elimination, when activated, use every assembly staring point as start point of processing. Using it can greatly decrease translated assemblies size. Keep in mind, that DCE will include only statistic reachable code to output - so you probably should add some information to white list if you use Reflection or custom implementation of methods on JS side. DCE understand <tt>JSExternal</tt>, <tt>JSIgnore</tt> and <tt>JSReplace</tt> attributes and will stop processing of any member marked with such attribute. Currently DCE cannot process custom method realization provided though JSIL proxies mechanics and will process original method instead. Besides of assembly entry points and specified white list, DCE will process members marked with <tt>JSDeadCodeEleminationEntryPoint</tt>, any member in class marked with <tt>JSDeadCodeEleminationClassEntryPoint</tt> and any member declared in class that inherits class marked with <tt>JSDeadCodeEleminationHierarchyEntryPoint</tt>.
 <table>
-  <tr><th>Key</th><th>Type</th><th>Default Value</th><th>Description</th></tr>
+  <tr><th>Key</th><th>Type</th><th>Default Value</th></tr>
 
   <tr>
     <td><tt>DeadCodeElimination</tt></td>
     <td>Boolean</td>
     <td>false</td>
-    <td>Specifies, if DCE should be activated.</td>
+  </tr>
+  <tr>
+    <td colspan="3">Specifies, if DCE should be activated.</td>
   </tr>
   <tr>
     <td><tt>WhiteList</tt></td>
     <td>Array of Strings</td>
     <td>[]</td>
-    <td>Each string specifies regexp to detect if member should be processed as starting point for DCE. Default format for function is: <tt>Return.Type.Full.Name Declared.Type.Full.Name::MethodName(First.Argument.Class.Name,Second.Argument.Class.Name,...)</tt>. So, for example for including method with name <tt>SomeMethod</tt> defined in <tt>My.Own.Namespace.SampleClass</tt> and returning void, use next regexp: <tt>System\\.Void My\\.Own\\.Namespace\\.SampleClass::SomeMethod\\(\\)</tt></td>
+  </tr>
+  <tr>
+    <td colspan="3">Each string specifies regexp to detect if member should be processed as starting point for DCE. Default format for function is: <tt>Return.Type.Full.Name Declared.Type.Full.Name::MethodName(First.Argument.Class.Name,Second.Argument.Class.Name,...)</tt>. So, for example for including method with name <tt>SomeMethod</tt> defined in <tt>My.Own.Namespace.SampleClass</tt> and returning void, use next regexp: <tt>System\\.Void My\\.Own\\.Namespace\\.SampleClass::SomeMethod\\(\\)</tt></td>
   </tr>
 </table>
