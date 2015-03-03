@@ -112,6 +112,13 @@ A configuration file is a single JSON dictionary. The dictionary can contain the
   </tr>
 
   <tr>
+    <td><tt>ProxyWarnings</tt></td>
+    <td>Boolean</td>
+    <td><tt>false</tt></td>
+    <td>If true, JSILc will output diagnostic information at the end of each translation, listing specific proxies and proxy members that were never used. This can help you identify proxies that were written incorrectly (typos, etc.)</td>
+  </tr>
+
+  <tr>
     <td><tt>UseSymbols</tt></td>
     <td>Boolean</td>
     <td><tt>true</tt></td>
