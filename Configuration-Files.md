@@ -183,34 +183,42 @@ A configuration file is a single JSON dictionary. The dictionary can contain the
 The assembly settings are stored as a nested JSON dictionary, with the following options:
 
 <table>
-  <tr><th>Key</th><th>Type</th><th>Default Value</th><th>Description</th></tr>
+  <tr><th>Key</th><th>Type</th><th>Default Value</th></tr>
 
   <tr>
     <td><tt>Ignored</tt></td>
     <td>Array of Strings</td>
     <td><tt>[]</tt></td>
-    <td>Specifies one or more <b>regular expressions</b> to apply to the filename and/or assembly name of all assemblies translated. If a match is found, that assembly is <b>completely ignored</b> during translation.</td>
+  </tr>
+  <tr>
+    <td colspan="3">Specifies one or more <b>regular expressions</b> to apply to the filename and/or assembly name of all assemblies translated. If a match is found, that assembly is <b>completely ignored</b> during translation.</td>
   </tr>
 
   <tr>
     <td><tt>Proxies</tt></td>
     <td>Array of Strings</td>
     <td><tt>[]</tt></td>
-    <td>Specifies the location of one or more Proxy Assemblies to apply when translating your application.</td>
+  </tr>
+  <tr>
+    <td colspan="3">Specifies the location of one or more Proxy Assemblies to apply when translating your application.</td>
   </tr>
 
   <tr>
     <td><tt>Stubbed</tt></td>
     <td>Array of Strings</td>
     <td><tt>[]</tt></td>
-    <td>Specifies one or more <b>regular expressions</b> to apply to the filename and/or assembly name of all assemblies translated. If a match is found, code will not be generated for that assembly's methods; only type information and external method signatures will be produced.</td>
+  </tr>
+  <tr>
+    <td colspan="3">Specifies one or more <b>regular expressions</b> to apply to the filename and/or assembly name of all assemblies translated. If a match is found, code will not be generated for that assembly's methods; only type information and external method signatures will be produced.</td>
   </tr>
 
   <tr>
     <td><tt>Redirects</tt></td>
     <td>Dictionary</td>
     <td><tt>{}</tt></td>
-    <td>Specifies one or more <b>regular expressions</b> to apply to the filename and/or assembly name of assembly references contained within translated assemblies. If a match is found, the assembly reference is redirected to point at the value associated with that dictionary key.
+  </tr>
+  <tr>
+    <td colspan="3">Specifies one or more <b>regular expressions</b> to apply to the filename and/or assembly name of assembly references contained within translated assemblies. If a match is found, the assembly reference is redirected to point at the value associated with that dictionary key.
 
 For example:
 <pre>"Redirects": {
@@ -229,90 +237,114 @@ There are also experimental passes available that you can opt into by enabling t
 The settings are stored as a nested JSON dictionary, with the following options:
 
 <table>
-  <tr><th>Key</th><th>Type</th><th>Default Value</th><th>Description</th></tr>
+  <tr><th>Key</th><th>Type</th><th>Default Value</th></tr>
 
   <tr>
     <td><tt>CacheMethodSignatures</tt></td>
     <td>Boolean</td>
     <td><tt>true</tt></td>
-    <td>This pass generates cached method signatures. Cached method signatures look like <tt>$sig.get(xxxx,</tt> and are used to speed up overloaded method calls.</td>
+  </tr>
+  <tr>
+    <td colspan="3">This pass generates cached method signatures. Cached method signatures look like <tt>$sig.get(xxxx,</tt> and are used to speed up overloaded method calls.</td>
   </tr>
 
   <tr>
     <td><tt>CacheTypeExpressions</tt></td>
     <td>Boolean</td>
     <td><tt>true</tt></td>
-    <td>This pass generates cached type expressions. Cached type expressions look like <tt>$Txx()</tt> and are used to eliminate the overhead of resolving type identifiers (since JavaScript runtimes have to walk through the object model every time you reference a type by name explicitly). Cached expressions also eliminate most of the overhead caused by constructing generic types (the equivalent of <tt>Foo&lt;int&gt;</tt> produces JavaScript that must call a method to pass in the type arguments.)</td>
+  </tr>
+  <tr>
+    <td colspan="3">This pass generates cached type expressions. Cached type expressions look like <tt>$Txx()</tt> and are used to eliminate the overhead of resolving type identifiers (since JavaScript runtimes have to walk through the object model every time you reference a type by name explicitly). Cached expressions also eliminate most of the overhead caused by constructing generic types (the equivalent of <tt>Foo&lt;int&gt;</tt> produces JavaScript that must call a method to pass in the type arguments.)</td>
   </tr>
 
   <tr>
     <td><tt>EliminateRedundantControlFlow</tt></td>
     <td>Boolean</td>
     <td><tt>true</tt></td>
-    <td>This pass is primarily responsible for eliminating <tt>break</tt>, <tt>continue</tt> and <tt>goto</tt> statements that cannot possibly be reached within a given function during normal execution.</td>
+  </tr>
+  <tr>
+    <td colspan="3">This pass is primarily responsible for eliminating <tt>break</tt>, <tt>continue</tt> and <tt>goto</tt> statements that cannot possibly be reached within a given function during normal execution.</td>
   </tr>
 
   <tr>
     <td><tt>EliminateStructCopies</tt></td>
     <td>Boolean</td>
     <td><tt>true</tt></td>
-    <td>This pass tries to eliminate struct copies that can be statically proven to be unnecessary, because the struct is not modified.</td>
+  </tr>
+  <tr>
+    <td colspan="3">This pass tries to eliminate struct copies that can be statically proven to be unnecessary, because the struct is not modified.</td>
   </tr>
 
   <tr>
     <td><tt>EliminateTemporaries</tt></td>
     <td>Boolean</td>
     <td><tt>true</tt></td>
-    <td>This pass eliminates temporary local variables by performing a static analysis of your program. This produces smaller javascript that tends to be more readable and can sometimes improve performance as well.</td>
+  </tr>
+  <tr>
+    <td colspan="3">This pass eliminates temporary local variables by performing a static analysis of your program. This produces smaller javascript that tends to be more readable and can sometimes improve performance as well.</td>
   </tr>
 
   <tr>
     <td><tt>EliminatePointlessFinallyBlocks</tt></td>
     <td>Boolean</td>
     <td><tt>true</tt></td>
-    <td>This pass identifies cases where a try/finally block is unnecessary because the code within the finally block can be proven to do absolutely nothing. This is useful because many IDisposable objects in the .NET framework end up having empty Dispose methods, and try/finally blocks are incredibly expensive in modern JavaScript runtimes.</td>
+  </tr>
+  <tr>
+    <td colspan="3">This pass identifies cases where a try/finally block is unnecessary because the code within the finally block can be proven to do absolutely nothing. This is useful because many IDisposable objects in the .NET framework end up having empty Dispose methods, and try/finally blocks are incredibly expensive in modern JavaScript runtimes.</td>
   </tr>
 
   <tr>
     <td><tt>SimplifyLoops</tt></td>
     <td>Boolean</td>
     <td><tt>true</tt></td>
-    <td>This pass attempts to convert the <tt>while</tt> loops contained in raw .NET IL back into <tt>for</tt> and <tt>do</tt> loops that better match the original C#.</td>
+  </tr>
+  <tr>
+    <td colspan="3">This pass attempts to convert the <tt>while</tt> loops contained in raw .NET IL back into <tt>for</tt> and <tt>do</tt> loops that better match the original C#.</td>
   </tr>
 
   <tr>
     <td><tt>SimplifyOperators</tt></td>
     <td>Boolean</td>
     <td><tt>true</tt></td>
-    <td>This pass attempts to simplify redundant binary and unary expressions (for example, by turning <tt>!!!false</tt> into <tt>!false</tt>. This pass is also responsible for converting certain operators into method calls and certain method calls into operators, because I am a terrible human being.</td>
+  </tr>
+  <tr>
+    <td colspan="3">This pass attempts to simplify redundant binary and unary expressions (for example, by turning <tt>!!!false</tt> into <tt>!false</tt>. This pass is also responsible for converting certain operators into method calls and certain method calls into operators, because I am a terrible human being.</td>
   </tr>
 
   <tr>
     <td><tt>PreferAccessorMethods</tt></td>
     <td>Boolean</td>
     <td><tt>true</tt></td>
-    <td>This pass converts uses of properties into direct invocations of their get/set methods. This significantly improves perfomrance in most JavaScript runtimes, because they are unable to optimize code that uses properties. This pass may significantly reduce the readability of output JavaScript.</td>
+  </tr>
+  <tr>
+    <td colspan="3">This pass converts uses of properties into direct invocations of their get/set methods. This significantly improves perfomrance in most JavaScript runtimes, because they are unable to optimize code that uses properties. This pass may significantly reduce the readability of output JavaScript.</td>
   </tr>
 
   <tr>
     <td><tt>HintIntegerArithmetic</tt></td>
     <td>Boolean</td>
     <td><tt>true</tt></td>
-    <td>This pass identifies arithmetic that is intended to produce signed or unsigned integers (instead of floats) and wraps those expressions with type hints. Type hints enable JavaScript runtimes to eliminate overflow checks at runtime and ensure that values always remain as integers, improving performance. This pass may reduce the readability of output JavaScript.</td>
+  </tr>
+  <tr>
+    <td colspan="3">This pass identifies arithmetic that is intended to produce signed or unsigned integers (instead of floats) and wraps those expressions with type hints. Type hints enable JavaScript runtimes to eliminate overflow checks at runtime and ensure that values always remain as integers, improving performance. This pass may reduce the readability of output JavaScript.</td>
   </tr>
 
   <tr>
     <td><tt>FreezeImmutableObjects</tt></td>
     <td>Boolean</td>
     <td><tt>false</tt></td>
-    <td>This pass generates code that can call Object.freeze() inside the constructor for types that only contain readonly fields. The code is disabled by default at runtime. This option is off by default because Object.freeze() and Object.seal() still cause a performance hit in modern JavaScript runtimes.</td>
+  </tr>
+  <tr>
+    <td colspan="3">This pass generates code that can call Object.freeze() inside the constructor for types that only contain readonly fields. The code is disabled by default at runtime. This option is off by default because Object.freeze() and Object.seal() still cause a performance hit in modern JavaScript runtimes.</td>
   </tr>
 
   <tr>
     <td><tt>EnableUnsafeCode</tt></td>
     <td>Boolean</td>
     <td><tt>false</tt></td>
-    <td>This pass enables experimental support for unsafe code. This may cause methods that should have been ignored (due to their use of pointers) to instead be translated into broken JavaScript or may even cause the compiler to crash.</td>
+  </tr>
+  <tr>
+    <td colspan="3">This pass enables experimental support for unsafe code. This may cause methods that should have been ignored (due to their use of pointers) to instead be translated into broken JavaScript or may even cause the compiler to crash.</td>
   </tr>
 
 </table>
