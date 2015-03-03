@@ -58,7 +58,7 @@ A configuration file is a single JSON dictionary. The dictionary can contain the
   </tr>
 
   <tr>
-    <td><tt>GenerateSkeletonsForStubbedAssemblies</tt></td>
+    <td>GenerateSkeletonsForStubbedAssemblies</td>
     <td>Boolean</td>
     <td><tt>false</tt></td>
     <td>If true, any stubbed assemblies translated will be produced as a 'skeleton', where the class definitions are replaced with <tt>JSIL.ImplementExternals</tt> calls and each method body is replaced with a <tt>throw</tt> statement. These skeletons can easily be copy-pasted to create your own JavaScript implementation of .NET libraries.</td>
