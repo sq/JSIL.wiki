@@ -414,6 +414,6 @@ Dead code elimination, when activated, use every assembly staring point as start
     <td>[]</td>
   </tr>
   <tr>
-    <td colspan="3">Each string specifies regexp to detect if member should be processed as starting point for DCE. Default format for function is: <tt>Return.Type.Full.Name Declared.Type.Full.Name::MethodName(First.Argument.Class.Name,Second.Argument.Class.Name,...)</tt>. So, for example for including method with name <tt>SomeMethod</tt> defined in <tt>My.Own.Namespace.SampleClass</tt> and returning void, use next regexp: <tt>System\\.Void My\\.Own\\.Namespace\\.SampleClass::SomeMethod\\(\\)</tt></td>
+    <td colspan="3">Each string specifies regexp to detect if member should be processed as starting point for DCE. Default format for function is: <tt>ReturnType DeclaredType::MethodName(Arg1Type,Arg2Type,...)</tt>. Type names are fully qualified. So, for example for including method with name <tt>SomeMethod</tt> defined in <tt>My.Own.Namespace.SampleClass</tt> and returning void, use next regexp: <tt>System\\.Void My\\.Own\\.Namespace\\.SampleClass::SomeMethod\\(\\)</tt></td>
   </tr>
 </table>
