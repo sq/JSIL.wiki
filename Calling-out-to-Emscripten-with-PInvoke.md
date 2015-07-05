@@ -56,9 +56,11 @@ Note that the NativeLibrary path is relative to the ```libraryRoot``` specified 
 
 ### Limitations
 
-Emscripten has an entirely separate heap and memory management system to JSIL. This means that you cannot meaningfully pass an ```IntPtr``` via PInvoke if it refers to memory allocated by .NET code. An ```IntPtr``` which is received from emscripten and passed back to it again should work fine, however!
+Emscripten has an entirely separate heap and memory management system. This means that you cannot meaningfully pass an ```IntPtr``` via PInvoke if it refers to memory allocated by .NET code - it will be a random garbage address as far as emscripten is concerned. Using strong types (```MyStruct```, ```ref MyStruct```, ```MyStruct *```, ```MyStruct[]```) gives the PInvoke layer enough information to make sure data is available to emscripten.
 
 By default no data is allocated inside the emscripten heap. This means the PInvoke layer has to copy all parameters into the emscripten heap before each call, and then any ```ref```/```out``` parameters have to be copied back into the managed heap.
+
+Any data not allocated in the emscripten heap *will expire once a PInvoke call completes*. If emscripten code needs to continue using managed data after a call, you should allocate the managed data using ```NativePackedArray``` (below) in order to ensure it has sufficient lifetime and is not destroyed by PInvoke cleanup.
 
 ### NativePackedArray
 
