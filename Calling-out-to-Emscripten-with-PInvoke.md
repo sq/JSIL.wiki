@@ -22,7 +22,7 @@ export(int) Add(int a, int b) {
 There are also some emcc compiler flags which JSIL appreciates:
 
 ```bash
-emcc -s MODULARIZE=1 -s EXPORT_FUNCTION_TABLES=1 -s RESERVED_FUNCTION_POINTERS=8 --memory-init-file 0 clib.cpp -o clib.js
+emcc -s MODULARIZE=1 -s EXPORT_FUNCTION_TABLES=1 clib.cpp -o clib.js
 ```
 
 ### Telling JSIL where to find it
