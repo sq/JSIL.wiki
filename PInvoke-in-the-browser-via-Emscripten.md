@@ -58,6 +58,8 @@ Note that the NativeLibrary path is relative to the ```libraryRoot``` specified 
 
 Structure layout and type size behavior are roughly compatible with .NET, but certain data layouts are not easy to represent in JavaScript. Be aware that in these corner cases, the PInvoke layer may not be able to accurately guess emscripten's memory layout for your types. Please file issue reports when you hit a problem of this sort.
 
+Some less-commonly-used PInvoke features are only partially implemented or not implemented at all. You can browse the [Emscripten Test Suite](https://github.com/sq/JSIL/tree/master/Tests/EmscriptenTestCases) to see which PInvoke features are expected to work. Either way, try your application out, and file an issue if it doesn't work - we can probably fix it!
+
 Emscripten has an entirely separate heap and memory management system. This means that you cannot meaningfully pass an ```IntPtr``` via PInvoke if it refers to memory allocated by .NET code - it will be a random garbage address as far as emscripten is concerned. Using strong types (```MyStruct```, ```ref MyStruct```, ```MyStruct *```, ```MyStruct[]```) gives the PInvoke layer enough information to make sure data is available to emscripten.
 
 By default no data is allocated inside the emscripten heap. This means the PInvoke layer has to copy all parameters into the emscripten heap before each call, and then any ```ref```/```out``` parameters have to be copied back into the managed heap.
