@@ -73,18 +73,18 @@ To eliminate the need for PInvoke to copy data, you can allocate an array inside
 An example of NativePackedArray usage is below:
 
 ```csharp
-    [DllImport("common.dll", CallingConvention=CallingConvention.Cdecl)]
-    public static extern int WriteStringIntoBuffer (
-        byte * dest, int capacity
-    );
+[DllImport("common.dll", CallingConvention=CallingConvention.Cdecl)]
+public static extern int WriteStringIntoBuffer (
+    byte * dest, int capacity
+);
 
-    public static void Main () {
-        using (var na = new NativePackedArray<byte>("common.dll", 512)) {
-            int numBytes;
-            fixed (byte* pBuffer = na.Array)
-                numBytes = WriteStringIntoBuffer(pBuffer, na.Length);
-        }
+public static void Main () {
+    using (var na = new NativePackedArray<byte>("common.dll", 512)) {
+        int numBytes;
+        fixed (byte* pBuffer = na.Array)
+            numBytes = WriteStringIntoBuffer(pBuffer, na.Length);
     }
+}
 ```
 
 In this example, ```"common.dll"``` is used in both places, ensuring the allocation occurs in the correct heap. ```na.Array``` is a 512-element byte array that you can pin (via ```fixed``` or ```GCHandle.Alloc```) as expected. Because the data lies in the native heap, it produces native pointers when pinned, and the PInvoke layer is able to avoid copying the data. The ```using``` block ensures that the allocation is freed once it is no longer needed.
