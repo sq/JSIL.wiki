@@ -1,4 +1,4 @@
-It's possible to have JSIL-compiled C# code interact with Emscripten-compiled C/C++ code in the browser, using the PInvoke interface as you normally would. This is still pretty experimental!
+Compiling your native libraries (like SDL or zlib) with emscripten allows you to use them via PInvoke, just like on the Microsoft and Mono .NET runtimes. This is still experimental, so please file reports about any issues you encounter.
 
 There is a [minimal sample program](https://github.com/sq/MinimalPInvoke) with working PInvoke for reference purposes.
 
