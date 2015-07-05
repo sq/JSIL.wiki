@@ -48,6 +48,6 @@ jsilConfig.manifests = [
 
 Note that the NativeLibrary path is relative to the libraryRoot specified in [jsilConfig](https://github.com/sq/JSIL/wiki/jsilConfig), while the manifest path is relative to manifestRoot.
 
-### Things to note
+### Limitations
 
 Emscripten has an entirely separate heap and memory management system to JSIL. This means that you cannot meaningfully pass an IntPtr via PInvoke if it refers to memory allocated by .NET code. An IntPtr which is received from emscripten and passed back to it again should work fine, however!
