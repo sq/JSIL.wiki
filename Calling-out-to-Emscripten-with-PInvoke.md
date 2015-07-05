@@ -57,3 +57,30 @@ Note that the NativeLibrary path is relative to the ```libraryRoot``` specified 
 ### Limitations
 
 Emscripten has an entirely separate heap and memory management system to JSIL. This means that you cannot meaningfully pass an ```IntPtr``` via PInvoke if it refers to memory allocated by .NET code. An ```IntPtr``` which is received from emscripten and passed back to it again should work fine, however!
+
+By default no data is allocated inside the emscripten heap. This means the PInvoke layer has to copy all parameters into the emscripten heap before each call, and then any ```ref```/```out``` parameters have to be copied back into the managed heap.
+
+### NativePackedArray
+
+To eliminate the need for PInvoke to copy data, you can allocate an array inside the emscripten heap using the ```JSIL.Runtime.NativePackedArray``` type. On the native CLR this type has no special behavior, but in JavaScript it will be a packed array with its storage allocated in a specific emscripten heap.
+
+```NativePackedArray```'s constructor takes two arguments: the name of the DLL and the length of the array. You ```must``` specify the DLL name in scenarios where you have multiple DLLs loaded, otherwise the allocation will occur in the wrong native heap and your data will end up being copied. Because it exists in the native heap, *you will need to free it manually*, using the ```IDisposable.Dispose``` method.
+
+An example of NativePackedArray usage is below:
+
+```csharp
+    [DllImport("common.dll", CallingConvention=CallingConvention.Cdecl)]
+    public static extern int WriteStringIntoBuffer (
+        byte * dest, int capacity
+    );
+
+    public static void Main () {
+        using (var na = new NativePackedArray<byte>("common.dll", 512)) {
+            int numBytes;
+            fixed (byte* pBuffer = na.Array)
+                numBytes = WriteStringIntoBuffer(pBuffer, na.Length);
+        }
+    }
+```
+
+In this example, ```"common.dll"``` is used in both places, ensuring the allocation occurs in the correct heap. ```na.Array``` is a 512-element byte array that you can pin (via ```fixed``` or ```GCHandle.Alloc```) as expected. Because the data lies in the native heap, it produces native pointers when pinned, and the PInvoke layer is able to avoid copying the data. The ```using``` block ensures that the allocation is freed once it is no longer needed.
