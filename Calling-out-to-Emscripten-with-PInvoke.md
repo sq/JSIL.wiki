@@ -1,4 +1,4 @@
-It's possible to have JSIL-compiled C# code interact with Emscripten-compiled C code in the browser. This is still pretty experimental!
+It's possible to have JSIL-compiled C# code interact with Emscripten-compiled C code in the browser, using the PInvoke interface as you normally would. This is still pretty experimental!
 
 There is a [minimal sample program](https://github.com/mispy/MinimalPInvoke) with working PInvoke for reference purposes.
 
