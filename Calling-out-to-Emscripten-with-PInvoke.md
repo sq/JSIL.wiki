@@ -60,7 +60,7 @@ Emscripten has an entirely separate heap and memory management system. This mean
 
 By default no data is allocated inside the emscripten heap. This means the PInvoke layer has to copy all parameters into the emscripten heap before each call, and then any ```ref```/```out``` parameters have to be copied back into the managed heap.
 
-Any data not allocated in the emscripten heap *will expire once a PInvoke call completes*. If emscripten code needs to continue using managed data after a call, you should allocate the managed data using ```NativePackedArray``` (below) in order to ensure it has sufficient lifetime and is not destroyed by PInvoke cleanup.
+Any data not allocated in the emscripten heap *will expire once a PInvoke call completes*. On a typical native platform, pinning data (with ```fixed``` or ```GCHandle.Alloc```) would be sufficient to keep it accessible to native code, but the same is not true for emscripten. If emscripten code needs to continue using managed data after a call, you should allocate the managed data using ```NativePackedArray``` (below) in order to ensure it has sufficient lifetime and is not destroyed by PInvoke cleanup.
 
 ### NativePackedArray
 
