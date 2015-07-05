@@ -1,4 +1,4 @@
-Compiling your native libraries (like SDL or zlib) with emscripten allows you to use them via PInvoke, just like on the Microsoft and Mono .NET runtimes. This is still experimental, so please file reports about any issues you encounter.
+Compiling your native libraries with emscripten allows you to use them via PInvoke, just like on the Microsoft and Mono .NET runtimes. This is still experimental, so please file reports about any issues you encounter.
 
 There is a [minimal sample program](https://github.com/sq/MinimalPInvoke) with working PInvoke for reference purposes.
 
