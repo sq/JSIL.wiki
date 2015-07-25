@@ -416,4 +416,12 @@ Dead code elimination, when activated, use every assembly staring point as start
   <tr>
     <td colspan="3">Each string specifies regexp to detect if member should be processed as starting point for DCE. Default format for function is: <tt>ReturnType DeclaredType::MethodName(Arg1Type,Arg2Type,...)</tt>. Type names are fully qualified. So, for example for including method with name <tt>SomeMethod</tt> defined in <tt>My.Own.Namespace.SampleClass</tt> and returning void, use next regexp: <tt>System\\.Void My\\.Own\\.Namespace\\.SampleClass::SomeMethod\\(\\)</tt></td>
   </tr>
+  <tr>
+    <td><tt>NonAggressiveVirtualMethodElimination</tt></td>
+    <td>Boolean</td>
+    <td>false</td>
+  </tr>
+  <tr>
+    <td colspan="3">Disable aggressive eliminating of virtual methods. Changing value to `true` will speed up DCE processing a little bit and will preserve virtual method implementation in all types even if it was called only on one type.</td>
+  </tr>
 </table>
