@@ -16,7 +16,7 @@ First let's clone the JSIL repo:
 Now, let's grab all the submodules:
 
     cd JSIL
-    git submodule update --init
+    git submodule update --init --recursive
 You should now have all the source code necessary to be able to run JSIL! Congrats.
 
 Note that, if you ever need to update your local copy of the source code, you can:
@@ -25,22 +25,19 @@ Note that, if you ever need to update your local copy of the source code, you ca
     git submodule foreach git pull origin master
 
 ## Building and Running JSIL
-Now that you have the source code, open JSIL.sln with Microsoft Visual C# 2010 (Express is fine).
-Press F6 to build all projects in the solution. Hopefully this will work for you without errors, if you pulled the source code properly.
-If you see errors regarding the XNA profiles or proxies projects, you can feel free to disable build for those projects, unless you intend to translate XNA games.
-If you see errors regarding the build for Tests or SmokeTests, you can feel free to disable build for those projects. They are only needed for working on JSIL itself.
+Now that you have the source code, open ```JSIL.sln``` with Visual Studio 2015 (the free Community version works fine).
+Press F6 to build all projects in the solution. The first build should install NuGet packages for things like gulp and the NUnit test runner.
+If you see errors regarding the XNA profiles or proxies projects, you can switch to the ```NoXNA``` platform to disable them.
+If you see errors regarding the build for Tests you can feel free to unload those projects; they're largely used for compiler development to ensure bugs aren't introduced.
 
-If the build succeeded, you should see a message on the bottom left stating so. Also your output window will say something like this: 
-
-    ========== Build: 11 succeeded or up-to-date, 0 failed, 0 skipped ==========
-
-If anything ends up failing, you should resolve those build failures because JSIL will likely not work as intended. Ensure that you built for either Debug x86 or Release x86 (other configurations will not work).
+If any build errors occur outside of XNA or the tests, you should resolve those build failures because JSIL will likely not work.
 
 If everything is working as intended, pressing F5 to run JSIL will bring up a command prompt window, send some text through, and then close without an error. Example in output window: (obviously your process ID will likely be different)
 
     The program '[4552] JSILc.vshost.exe: Managed (v4.0.30319)' has exited with code 0 (0x0).
-Next step, you can test this with your own C# XNA project.
-In command prompt, change directory to the path/to/JSIL/bin filepath, and execute this: (replacing path/to/YOUR_FILENAME.exe with your respective compiled C# XNA executable)
+
+Next step, you can test this with your own C# project.
+In command prompt, change directory to the path/to/JSIL/bin filepath, and execute this: (replacing path/to/YOUR_FILENAME.exe with your respective compiled C# executable)
 
     JSILc.exe "path/to/YOUR_FILENAME.exe"
 
@@ -50,7 +47,7 @@ You can alternately invoke JSILc with the path to a Visual Studio solution file,
 
 Assuming nothing errors out, JSILc will load up your assemblies and their dependencies, translate them to javascript, and generate .js files in the current directory. We will use these javascript files to be able to run your program in a web browser.
 
-To control the way JSIL converts your application, or have it convert the assets used by an XNA game, you'll want to create a configuration file - the easiest way is to put a 'YOUR_FILENAME.sln.jsilconfig' next to your sln file so that it is automatically loaded. See [the wiki page on configuration files](https://github.com/kevingadd/JSIL/wiki/Configuration-Files) and [the wiki page on XNA profiles](https://github.com/kevingadd/JSIL/wiki/XNA-Profiles) for more information.
+To control the way JSIL converts your application, or have it convert the assets used by an XNA game, you'll want to create a configuration file - the easiest way is to put a 'YOUR_FILENAME.sln.jsilconfig' next to your sln file so that it is automatically loaded. See [the wiki page on configuration files](https://github.com/sq/JSIL/wiki/Configuration-Files) and [the wiki page on XNA profiles](https://github.com/sq/JSIL/wiki/XNA-Profiles) for more information.
 
 What if you want to test this quickly and rapidly from inside Visual Studio, without command prompt? 
 
@@ -71,7 +68,7 @@ Include
       </script>
       <script src="../Libraries/JSIL.js" type="text/javascript"></script>    
 
-In your page directly in order to get the core JSIL libraries and browser preloader. The 'jsilConfig' variable contains various preferences to configure the preloader. See [this page](https://github.com/kevingadd/JSIL/wiki/jsilConfig) for more information on the preferences available.
+In your page directly in order to get the core JSIL libraries and browser preloader. The 'jsilConfig' variable contains various preferences to configure the preloader. See [this page](https://github.com/sq/JSIL/wiki/jsilConfig) for more information on the preferences available.
 
 The browser preloader uses configurable locations when loading particular types of assets.
 
