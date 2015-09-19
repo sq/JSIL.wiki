@@ -44,7 +44,14 @@ A configuration file is a single JSON dictionary. The dictionary can contain the
   <tr>
     <td colspan="3">If true, JSILc will automatically search for and load .jsilconfig files next to solutions and assemblies, as described above.</td>
   </tr>
-
+  <tr>
+    <td><tt>BuildSourceMap</tt></td>
+    <td>Boolean</td>
+    <td><tt>false</tt></td>
+  </tr>
+  <tr>
+    <td colspan="3">If true, JSILc will generate source map (*.js.map) if symbol information presents.</td>
+  </tr>
   <tr>
     <td><tt>CodeGenerator</tt></td>
     <td>Dictionary</td>
