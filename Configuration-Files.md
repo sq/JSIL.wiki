@@ -301,6 +301,15 @@ The settings are stored as a nested JSON dictionary, with the following options:
   </tr>
 
   <tr>
+    <td><tt>EmitAllParameterNames</tt></td>
+    <td>Boolean</td>
+    <td><tt>false</tt></td>
+  </tr>
+  <tr>
+    <td colspan="3">If "true" will include in translation parameter names for all method/constructors.</td>
+  </tr>
+
+  <tr>
     <td><tt>SimplifyLoops</tt></td>
     <td>Boolean</td>
     <td><tt>true</tt></td>
