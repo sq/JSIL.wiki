@@ -105,6 +105,12 @@ The jsilConfig object is a JSON-style dictionary. The following keys can be prov
     <td>If true, webgl-2d will be loaded and used if available to accelerate graphics rendering (instead of HTML5 Canvas). WebGL-2D provides superior performance for games that use lots of color multiplication.</td>
   </tr>
   <tr>
+    <td><tt>xml</tt></td>
+    <td>Boolean</td>
+    <td><tt>false</tt></td>
+    <td>Enables partial System.Xml support.</td>
+  </tr>
+  <tr>
     <td><tt>gamepad</tt></td>
     <td>Boolean</td>
     <td><tt>false</tt></td>
