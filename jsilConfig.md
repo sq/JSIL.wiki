@@ -138,7 +138,7 @@ The jsilConfig object is a JSON-style dictionary. The following keys can be prov
     <td><tt>localStorage</tt></td>
     <td>Boolean</td>
     <td><tt>false</tt></td>
-    <td>If true, the JSIL support libraries for localStorage filesystem emulation will be loaded. localStorage filesystem emulation provides a writable filesystem that you can access with the standard .NET File APIs that is automatically saved by the user's browser in localStorage. The XNA <tt>StorageDevice</tt>/<tt>StorageContainer</tt> APIs will also utilize this to save games.</td>
+    <td>If true, the JSIL support libraries for localStorage filesystem emulation will be loaded. localStorage filesystem emulation provides a writable filesystem that you can access with the standard .NET File APIs that is automatically saved by the user's browser in localStorage. The XNA <tt>StorageDevice</tt> / <tt>StorageContainer</tt> APIs will also utilize this to save games.</td>
   </tr>
   <tr>
     <td><tt>interpreter</tt></td>
