@@ -9,7 +9,7 @@ The jsilConfig object is a JSON-style dictionary. The following keys can be prov
     <td><tt>manifests</tt></td>
     <td>Array</td>
     <td><tt>[]</tt></td>
-    <td>A list of manifests to load. You typically want to include the name of your application in this list (<tt>"Foo.exe"</tt>) along with any other assemblies or content projects you want to load (<tt>"Content</tt>/<tt>FooContent.contentproj"</tt>).</td>
+    <td>A list of manifests to load. You typically want to include the name of your application in this list (<tt>"Foo.exe"</tt>) along with any other assemblies or content projects you want to load ("Content/FooContent.contentproj").</td>
   </tr>
 
   <tr><th colspan="4">Search Paths</th></tr>
