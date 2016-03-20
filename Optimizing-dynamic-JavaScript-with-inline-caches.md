@@ -49,16 +49,15 @@ If we want to do this ourselves, we might introduce a lookup somewhere:
 
 ```javascript
 var dividers = {
-  "2": function divideBy2 (lhs, unused) {
-    return lhs >> 1;
+  2: function divideBy2 (lhs, unused) {
+    return lhs >> 1
   },
-  "4": function divideBy4 (lhs, unused) {
-    return lhs >> 2;
+  4: function divideBy4 (lhs, unused) {
+    return lhs >> 2
+  },
+  undefined: function divideByNumber (lhs, rhs) {
+    return lhs / rhs
   }
-}
-
-function divideByNumber (lhs, rhs) {
-  return lhs / rhs;
 }
 
 function divideSomeNumbers (lhsArray, divisor, resultArray) {
@@ -66,8 +65,6 @@ function divideSomeNumbers (lhsArray, divisor, resultArray) {
     throw new Error("Arrays must be the same size");
 
   var divider = dividers[divisor];
-  if (!divider)
-    divider = divideByNumber;
 
   for (var i = 0, l = lhsArray.length; i < l; i++) {
     resultArray[i] = divider(lhsArray[i], divisor);
