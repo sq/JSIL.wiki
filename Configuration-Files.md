@@ -61,6 +61,15 @@ A configuration file is a single JSON dictionary. The dictionary can contain the
   </tr>
 
   <tr>
+    <td><tt>IncludeDependencies</tt></td>
+    <td>Boolean</td>
+    <td><i>false</i></td>
+  </tr>
+  <tr>
+    <td colspan="3">Wraps resulted assembly file with IIFE and includes inside all used assembly references. Resulted assembly file is independent from manifest and should not affect another assembly files, so it could be reused.</td>
+  </tr>
+
+  <tr>
     <td><tt>FrameworkVersion</tt></td>
     <td>Float</td>
     <td><i>automatic</i></td>
